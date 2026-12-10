@@ -1,0 +1,13 @@
+{
+  "name": "libra-library-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A beginner-friendly library management system built with HTML, CSS and vanilla JavaScript.",
+  "scripts": {
+    "check": "node --check src/app.js && node --check src/books.js && node --check src/members.js && node --check src/circulation.js && node --check src/reports.js && node --check src/storage.js && node --check src/themes.js && node --check src/domain.js",
+    "test": "node --test tests/*.test.js",
+    "verify": "npm run check && npm test"
+  },
+  "engines": { "node": ">=20" }
+}
