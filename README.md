@@ -20,11 +20,11 @@ A responsive digital library built with **HTML, CSS and Vanilla JavaScript**. Th
 
 The application uses normal functions, variables, arrays, objects, loops, conditionals, basic array methods, getElementById(), innerHTML, inline HTML event attributes and LocalStorage.
 
-The app does not use querySelector(), textContent, addEventListener(), import or export in its browser application code.
+The browser application does not use querySelector(), textContent(), addEventListener(), import or export.
 
 ## Run locally
 
-Use Node.js 20 or newer for the verification scripts. No package installation is required.
+Use Node.js 20 or newer for the syntax check. No package installation is required.
 
     python3 -m http.server 8100
 
@@ -33,7 +33,6 @@ Open http://localhost:8100 in your browser.
 ## Verify
 
     npm run check
-    npm test
     npm run verify
 
 ## Data storage
@@ -47,4 +46,3 @@ Books are saved in the browser's LocalStorage. Records stay in that browser and 
 - src/books.css — book form and catalogue card styles
 - src/app.js — add, display, search, filter, edit, delete and status functions
 - src/storage.js — LocalStorage loading and saving
-- src/domain.js and tests/ — small validation helpers and their tests used by the verification scripts
