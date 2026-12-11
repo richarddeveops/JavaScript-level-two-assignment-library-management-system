@@ -1,54 +1,50 @@
-# Libra — Library Management System
+# Libra — Digital Library Management System
 
-A responsive, beginner-friendly library management system built with **HTML, CSS and Vanilla JavaScript**. It is designed as a practical Level Two JavaScript project and intentionally avoids frameworks and a backend.
+A responsive digital library built with **HTML, CSS and Vanilla JavaScript**. This project focuses on the core Level Two assignment requirements and keeps the application JavaScript beginner-friendly.
 
 ## Features
 
-- Dashboard with catalogue, member and circulation summaries.
-- Book catalogue: add, edit, search and delete titles; track total and available copies.
-- Member directory: register, edit and search members; prevent duplicate email addresses.
-- Borrowing and returns: issue available copies, set due dates, record returns and track overdue loans.
-- LocalStorage persistence for books, members and loan records.
-- Four switchable themes: Blue, Dark, Warm and Forest. The selected theme is remembered.
-- Reports: category breakdown, overdue list, circulation status and CSV export.
-- Responsive layout for desktop and mobile.
+- Add books with title, author, genre, publication year, optional cover URL and availability status.
+- Generate a unique ID for each book.
+- Save the book collection in LocalStorage.
+- Display books as responsive cards with a cover or a built-in placeholder.
+- Search by book title and author as the user types.
+- Filter by genre and availability status.
+- Combine search, genre filters and status filters.
+- Change a book between Available and Borrowed.
+- Edit and delete book details.
+- View total, available and borrowed book statistics.
+- Sort by title (A–Z), publication year or recently added.
+
+## JavaScript approach
+
+The application uses normal functions, variables, arrays, objects, loops, conditionals, basic array methods, getElementById(), innerHTML, inline HTML event attributes and LocalStorage.
+
+The app does not use querySelector(), textContent, addEventListener(), import or export in its browser application code.
 
 ## Run locally
 
-No build step or dependencies are required for the app itself. Because JavaScript modules are used, serve the folder through a local HTTP server rather than opening the HTML file directly.
+Use Node.js 20 or newer for the verification scripts. No package installation is required.
 
-```bash
-python3 -m http.server 8000
-```
+    python3 -m http.server 8100
 
-Open http://localhost:8000.
+Open http://localhost:8100 in your browser.
 
-## Tests
+## Verify
 
-Node.js 20 or newer is recommended.
+    npm run check
+    npm test
+    npm run verify
 
-```bash
-npm run check
-npm test
-npm run verify
-```
+## Data storage
 
-## Data and privacy
-
-Application records are stored in the current browser using LocalStorage. They are not synced to another device and can be lost if browser site data is cleared. Export circulation records before clearing browser data. This starter version does not include accounts, cloud backup, fines, or multi-user access.
+Books are saved in the browser's LocalStorage. Records stay in that browser and are not synced to another device. Clearing browser site data can remove the collection.
 
 ## Project structure
 
-- `index.html` — application shell and navigation
-- `styles.css` — base design tokens and responsive layout
-- `src/app.js` — routing, state and UI event handling
-- `src/books.js`, `src/members.js`, `src/circulation.js` — feature views
-- `src/storage.js` — browser persistence
-- `src/themes.js` — theme preference
-- `src/reports.js` — analytics and export
-- `src/domain.js` — pure validation helpers
-- `tests/` — automated domain tests
-
-## Important limitations
-
-This is a single-browser demonstration, not a production library platform. It has no authentication, server-side database, role permissions, automated backups or multi-device sync. Firebase can be introduced as a later phase without pretending LocalStorage is a secure shared database.
+- index.html — page structure, form, filters and book collection area
+- styles.css — main layout and responsive styles
+- src/books.css — book form and catalogue card styles
+- src/app.js — add, display, search, filter, edit, delete and status functions
+- src/storage.js — LocalStorage loading and saving
+- src/domain.js and tests/ — small validation helpers and their tests used by the verification scripts
