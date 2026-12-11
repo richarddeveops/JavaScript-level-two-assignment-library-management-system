@@ -1,2 +1,74 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A simple, responsive library management system built with HTML, CSS and vanilla JavaScript."><meta name="theme-color" content="#f4f7fb"><title>Libra — Library Management</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="src/dashboard.css"><link rel="stylesheet" href="src/books.css"><link rel="stylesheet" href="src/members.css"><link rel="stylesheet" href="src/circulation.css"><link rel="stylesheet" href="src/storage.css"><link rel="stylesheet" href="src/themes.css"><link rel="stylesheet" href="src/showcase.css"><link rel="stylesheet" href="src/reports.css"><script type="module" src="src/app.js"></script></head><body><div class="app-shell"><aside class="sidebar" id="sidebar"><a class="brand" href="#dashboard"><span class="brand-mark">L</span><span>libra<small>LIBRARY SYSTEM</small></span></a><nav class="main-nav" aria-label="Main navigation"><p class="nav-label">WORKSPACE</p><a class="nav-link active" href="#dashboard" data-page="dashboard"><span>▦</span>Overview</a><a class="nav-link" href="#books" data-page="books"><span>▤</span>Books</a><a class="nav-link" href="#members" data-page="members"><span>♙</span>Members</a><a class="nav-link" href="#circulation" data-page="circulation"><span>⇄</span>Borrow & return</a><a class="nav-link" href="#reports" data-page="reports"><span>▥</span>Reports</a></nav><div class="sidebar-bottom"><div class="help-card"><strong>Your library, organised.</strong><p>Keep your catalogue and circulation in one place.</p></div><span class="sidebar-foot">LIBRA · LOCAL EDITION</span></div></aside><main class="main-area"><header class="topbar"><button class="icon-button mobile-menu" id="menu-toggle" aria-label="Toggle navigation">☰</button><div><span class="eyebrow">LIBRARY WORKSPACE</span><h1 id="page-heading">Overview</h1></div><div class="top-actions"><select id="theme-switcher" class="theme-switcher" aria-label="Choose colour theme"><option value="blue">Blue</option><option value="dark">Dark</option><option value="warm">Warm</option><option value="forest">Forest</option></select><span class="today" id="today"></span><button class="avatar" aria-label="Administrator">A</button></div></header><div id="storage-warning" class="storage-warning" hidden>Storage is full or unavailable. Export your records and free browser storage.</div><section id="app" class="page-content" aria-live="polite"><div class="loading">Preparing your library…</div></section><footer class="app-footer">Built with HTML, CSS & vanilla JavaScript <span>•</span> Your data stays in this browser</footer></main></div></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple digital library management system built with HTML, CSS and beginner-friendly JavaScript.">
+  <title>Libra — Digital Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="src/books.css">
+</head>
+<body>
+  <main class="library">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span>libra<small>DIGITAL LIBRARY</small></span></a>
+      <span class="top-note">YOUR PERSONAL BOOK COLLECTION</span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">LIBRARY MANAGEMENT SYSTEM</span>
+        <h1>Every book has<br><span>a place here.</span></h1>
+        <p>Add books, keep track of what you own, and find your next read without losing your collection.</p>
+      </div>
+      <div class="hero-mark" aria-hidden="true">L<span>ibrary</span></div>
+    </section>
+
+    <section class="stats" aria-label="Library statistics">
+      <article class="stat-card"><span>Total books</span><strong id="total-books">0</strong><small>In your collection</small></article>
+      <article class="stat-card"><span>Available</span><strong id="available-books">0</strong><small>Ready to read or borrow</small></article>
+      <article class="stat-card"><span>Borrowed</span><strong id="borrowed-books">0</strong><small>Currently checked out</small></article>
+    </section>
+
+    <section class="workspace">
+      <section class="panel form-panel">
+        <div class="section-heading"><div><span class="eyebrow">YOUR CATALOGUE</span><h2 id="form-heading">Add a new book</h2></div><span class="heading-icon">＋</span></div>
+        <form id="book-form">
+          <input type="hidden" id="book-id">
+          <label for="book-title">Book title <span>*</span></label>
+          <input id="book-title" type="text" placeholder="e.g. Things Fall Apart" required>
+          <label for="book-author">Author <span>*</span></label>
+          <input id="book-author" type="text" placeholder="e.g. Chinua Achebe" required>
+          <div class="form-row">
+            <div><label for="book-genre">Genre / category <span>*</span></label><select id="book-genre" required><option value="">Choose genre</option><option>Fiction</option><option>Technology</option><option>Science</option><option>History</option><option>Biography</option><option>Education</option><option>Business</option><option>Personal Development</option><option>Other</option></select></div>
+            <div><label for="book-year">Publication year <span>*</span></label><input id="book-year" type="number" min="1000" max="9999" placeholder="e.g. 1958" required></div>
+          </div>
+          <label for="book-cover">Book cover image URL <small>(optional)</small></label>
+          <input id="book-cover" type="url" placeholder="https://example.com/book-cover.jpg">
+          <label for="book-status">Reading / availability status</label>
+          <select id="book-status"><option>Available</option><option>Borrowed</option></select>
+          <p id="form-message" class="form-message" aria-live="polite"></p>
+          <div class="form-buttons"><button class="button primary" id="save-button" type="button" onclick="addBook()">＋ Add book</button><button class="button secondary" type="button" onclick="clearBookForm()">Clear</button></div>
+        </form>
+      </section>
+
+      <section class="panel collection-panel">
+        <div class="section-heading collection-heading"><div><span class="eyebrow">THE COLLECTION</span><h2>Your books</h2></div><span class="collection-count" id="collection-count">0 BOOKS</span></div>
+        <div class="search-box"><span>⌕</span><input id="book-search" type="text" placeholder="Search by title or author..." onkeyup="displayBooks()"></div>
+        <div class="filters">
+          <select id="genre-filter" aria-label="Filter by genre" onchange="displayBooks()"><option value="All">All genres</option><option>Fiction</option><option>Technology</option><option>Science</option><option>History</option><option>Biography</option><option>Education</option><option>Business</option><option>Personal Development</option><option>Other</option></select>
+          <select id="status-filter" aria-label="Filter by status" onchange="displayBooks()"><option value="All">All statuses</option><option>Available</option><option>Borrowed</option></select>
+          <select id="sort-books" aria-label="Sort books" onchange="displayBooks()"><option value="newest">Recently added</option><option value="az">Title A–Z</option><option value="year">Publication year</option></select>
+        </div>
+        <div id="book-list" class="book-grid"><div class="empty-state">Your collection will appear here.</div></div>
+      </section>
+    </section>
+    <footer class="footer">LIBRA · BUILT WITH HTML, CSS & VANILLA JAVASCRIPT</footer>
+  </main>
+  <script src="src/storage.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
