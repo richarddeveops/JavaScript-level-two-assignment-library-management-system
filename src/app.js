@@ -21,7 +21,7 @@ function getBookId() {
 }
 
 function escapeHTML(value) {
-  return String(value)
+  return value
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -43,8 +43,8 @@ function addBook() {
     return;
   }
 
-  if (Number(year) < 1000 || Number(year) > new Date().getFullYear()) {
-    message.innerHTML = "Enter a valid publication year.";
+  if (!/^\d{4}$/.test(year) || Number(year) < 1000) {
+    message.innerHTML = "Enter a valid four-digit publication year.";
     return;
   }
 
@@ -165,8 +165,9 @@ function displayBooks() {
   let sortType = document.getElementById("sort-books").value;
 
   let filteredBooks = books.filter(function(book) {
-    let matchesSearch = book.title.toLowerCase().includes(searchText) ||
-      book.author.toLowerCase().includes(searchText);
+    let titleMatch = book.title.toLowerCase().indexOf(searchText) !== -1;
+    let authorMatch = book.author.toLowerCase().indexOf(searchText) !== -1;
+    let matchesSearch = titleMatch || authorMatch;
     let matchesGenre = selectedGenre === "All" || book.genre === selectedGenre;
     let matchesStatus = selectedStatus === "All" || book.status === selectedStatus;
 
@@ -175,7 +176,18 @@ function displayBooks() {
 
   if (sortType === "az") {
     filteredBooks.sort(function(a, b) {
-      return a.title.localeCompare(b.title);
+      let firstTitle = a.title.toLowerCase();
+      let secondTitle = b.title.toLowerCase();
+
+      if (firstTitle < secondTitle) {
+        return -1;
+      }
+
+      if (firstTitle > secondTitle) {
+        return 1;
+      }
+
+      return 0;
     });
   } else if (sortType === "year") {
     filteredBooks.sort(function(a, b) {
