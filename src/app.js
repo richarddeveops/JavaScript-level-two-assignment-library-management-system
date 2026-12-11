@@ -17,12 +17,25 @@ function getBookId() {
 
 // Protect book details before placing them inside HTML.
 function escapeHTML(value) {
-  return value
-    .split("&").join("&amp;")
-    .split("<").join("&lt;")
-    .split(">").join("&gt;")
-    .split('"').join("&quot;")
-    .split("'").join("&#39;");
+  let safeValue = "";
+
+  for (let i = 0; i < value.length; i++) {
+    if (value[i] === "&") {
+      safeValue = safeValue + "&amp;";
+    } else if (value[i] === "<") {
+      safeValue = safeValue + "&lt;";
+    } else if (value[i] === ">") {
+      safeValue = safeValue + "&gt;";
+    } else if (value[i] === '"') {
+      safeValue = safeValue + "&quot;";
+    } else if (value[i] === "'") {
+      safeValue = safeValue + "&#39;";
+    } else {
+      safeValue = safeValue + value[i];
+    }
+  }
+
+  return safeValue;
 }
 
 // Add a new book or save changes to an existing book.
