@@ -1,3 +1,21 @@
-const KEY="libra-library-v1";
-export function loadLibrary(){try{const raw=localStorage.getItem(KEY);if(!raw)return{};const data=JSON.parse(raw);return{books:Array.isArray(data.books)?data.books:[],members:Array.isArray(data.members)?data.members:[],loans:Array.isArray(data.loans)?data.loans:[]}}catch(error){console.warn("Library data could not be read:",error);return{}}}
-export function saveLibrary(state){try{localStorage.setItem(KEY,JSON.stringify({books:state.books,members:state.members,loans:state.loans}))}catch(error){console.error("Library data could not be saved:",error);const notice=document.querySelector("#storage-warning");if(notice)notice.hidden=false}}
+const STORAGE_KEY = "libra-books";
+
+function loadBooks() {
+  let savedBooks = localStorage.getItem(STORAGE_KEY);
+
+  if (savedBooks === null) {
+    return [];
+  }
+
+  let books = JSON.parse(savedBooks);
+
+  if (Array.isArray(books)) {
+    return books;
+  }
+
+  return [];
+}
+
+function saveBooks(books) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+}
