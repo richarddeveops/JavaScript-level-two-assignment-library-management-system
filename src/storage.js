@@ -7,13 +7,7 @@ function loadBooks() {
     return [];
   }
 
-  let books = JSON.parse(savedBooks);
-
-  if (Array.isArray(books)) {
-    return books;
-  }
-
-  return [];
+  return JSON.parse(savedBooks);
 }
 
 function saveBooks(books) {
