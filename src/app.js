@@ -1,21 +1,250 @@
-import {renderBooks} from "./books.js";
-import {renderMembers} from "./members.js";
-import {renderCirculation} from "./circulation.js";
-import {loadLibrary,saveLibrary} from "./storage.js";
-import {initTheme} from "./themes.js";
-import {renderReports} from "./reports.js";
-import {isValidCopyCount,isValidDueDate,hasDuplicateEmail} from "./domain.js";
-const root=document.querySelector("#app"),state={page:"dashboard",books:[],members:[],loans:[],bookQuery:"",memberQuery:""};Object.assign(state,loadLibrary());
-const money=n=>new Intl.NumberFormat("en-NG").format(n),id=()=>crypto.randomUUID(),esc=value=>String(value??"").replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "\'":"&#39;"}[c]));
-const titles={dashboard:"Overview",books:"Books",members:"Members",circulation:"Borrow & return",reports:"Reports"};
-initTheme();document.querySelector("#today").textContent=new Date().toLocaleDateString("en",{weekday:"short",month:"short",day:"numeric",year:"numeric"});
-function setPage(page){state.page=page;document.querySelector("#page-heading").textContent=titles[page]||"Overview";document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===page));if(location.hash!=="#"+page)history.replaceState(null,"","#"+page);render()}
-function render(){saveLibrary(state);if(state.page==="books"){root.innerHTML=renderBooks(state);return}if(state.page==="members"){root.innerHTML=renderMembers(state);return}if(state.page==="circulation"){root.innerHTML=renderCirculation(state);return}if(state.page==="reports"){root.innerHTML=renderReports(state);return}if(state.page==="dashboard"){const total=state.books.reduce((n,b)=>n+b.quantity,0),available=state.books.reduce((n,b)=>n+b.available,0);root.innerHTML=`<section class="welcome-row"><div><span class="eyebrow">YOUR LIBRARY AT A GLANCE</span><h2>Good day, librarian.</h2><p>Here's what's happening in your library today.</p></div><button class="button primary" data-page="books" data-action="go-books">＋ Add a book</button></section><section class="stat-grid"><article class="stat-card"><div class="stat-top"><span>Total book copies</span><span class="stat-icon blue">▤</span></div><strong>${money(total)}</strong><small>Across your catalogue</small></article><article class="stat-card"><div class="stat-top"><span>Available copies</span><span class="stat-icon green">✓</span></div><strong>${money(available)}</strong><small>Ready to borrow</small></article><article class="stat-card"><div class="stat-top"><span>Registered members</span><span class="stat-icon violet">♙</span></div><strong>${money(state.members.length)}</strong><small>Active library members</small></article><article class="stat-card"><div class="stat-top"><span>Books on loan</span><span class="stat-icon amber">⇄</span></div><strong>${money(state.loans.filter(l=>!l.returned).length)}</strong><small>Currently checked out</small></article></section><section class="featured-showcase" aria-labelledby="featured-showcase-title"><div class="featured-showcase__heading"><div><span class="eyebrow">CURATED FOR READERS</span><h2 id="featured-showcase-title">A good book changes your perspective.</h2><p>Four thoughtful picks for your next reading session.</p></div><span class="featured-showcase__note">FEATURED COLLECTION · 01 / 04</span></div><div class="featured-showcase__grid"><article class="featured-pick"><div class="featured-pick__stage"><div class="featured-pick__cover featured-pick__cover--forest" aria-hidden="true"><span class="featured-pick__kicker">CLASSIC LITERATURE</span><span class="featured-pick__art">P&amp;P</span><span class="featured-pick__title">Pride and Prejudice</span><span class="featured-pick__author">JANE AUSTEN</span></div></div><div class="featured-pick__details"><strong>Pride and Prejudice</strong><span>Jane Austen · Classic literature</span></div></article><article class="featured-pick"><div class="featured-pick__stage"><div class="featured-pick__cover featured-pick__cover--clay" aria-hidden="true"><span class="featured-pick__kicker">PERSONAL DEVELOPMENT</span><span class="featured-pick__art">ATOMIC</span><span class="featured-pick__title">Atomic Habits</span><span class="featured-pick__author">JAMES CLEAR</span></div></div><div class="featured-pick__details"><strong>Atomic Habits</strong><span>James Clear · Personal growth</span></div></article><article class="featured-pick"><div class="featured-pick__stage"><div class="featured-pick__cover featured-pick__cover--blue" aria-hidden="true"><span class="featured-pick__kicker">AFRICAN FICTION</span><span class="featured-pick__art">THINGS FALL</span><span class="featured-pick__title">Things Fall Apart</span><span class="featured-pick__author">CHINUA ACHEBE</span></div></div><div class="featured-pick__details"><strong>Things Fall Apart</strong><span>Chinua Achebe · Fiction</span></div></article><article class="featured-pick"><div class="featured-pick__stage"><div class="featured-pick__cover featured-pick__cover--olive" aria-hidden="true"><span class="featured-pick__kicker">DESIGN &amp; THINKING</span><span class="featured-pick__art">THINK</span><span class="featured-pick__title">The Art of Thinking Clearly</span><span class="featured-pick__author">ROLF DOBELLI</span></div></div><div class="featured-pick__details"><strong>The Art of Thinking Clearly</strong><span>Rolf Dobelli · Psychology</span></div></article></div></section><section class="dashboard-grid"><article class="panel"><div class="panel-heading"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Latest circulation</h3></div></div><div class="empty-state compact"><span class="empty-icon">↗</span><strong>No circulation yet</strong><p>Borrowing activity will appear here.</p></div></article><article class="panel quick-panel"><span class="eyebrow">QUICK ACTIONS</span><h3>What would you like to do?</h3><a class="quick-action" href="#books" data-page="books"><span class="quick-icon blue">＋</span><span><b>Manage books</b><small>Grow your catalogue</small></span><span>→</span></a><a class="quick-action" href="#members" data-page="members"><span class="quick-icon violet">♙</span><span><b>Register a member</b><small>Add a library reader</small></span><span>→</span></a></article></section>`;return}root.innerHTML=`<div class="empty-state"><span class="empty-icon">✦</span><h2>${titles[state.page]}</h2><p>This workspace is being added in the next feature branch.</p></div>`}
-function exportLoans(){const rows=[["Book","Member","Issued","Due date","Status"],...state.loans.map(l=>[state.books.find(b=>b.id===l.bookId)?.title||"Deleted book",state.members.find(m=>m.id===l.memberId)?.name||"Deleted member",l.issuedAt,l.dueDate,l.returned?"Returned":"On loan"])];const csv=rows.map(row=>row.map(v=>{const value=String(v??"");const safe=/^[=+@-]/.test(value)||value.startsWith("\t")||value.startsWith("\r")?"'"+value:value;return `"${safe.replace(/"/g,'""')}"`}).join(",")).join("\r\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="libra-circulation-report.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function openLoan(){const availableBooks=state.books.filter(b=>b.available>0);if(!state.members.length||!availableBooks.length){alert(!state.members.length?"Register a member before issuing a book.":"There are no available books to issue.");return}const f=document.querySelector("#loan-form");f.reset();f.elements.memberId.innerHTML=state.members.map(m=>`<option value="${esc(m.id)}">${esc(m.name)} — ${esc(m.memberCode)}</option>`).join("");f.elements.bookId.innerHTML=availableBooks.map(b=>`<option value="${esc(b.id)}">${esc(b.title)} (${b.available} available)</option>`).join("");const due=new Date();due.setDate(due.getDate()+14);f.elements.dueDate.value=due.toISOString().slice(0,10);document.querySelector("#loan-error").textContent="";document.querySelector("#loan-dialog").showModal()}
-function openMember(member){const d=document.querySelector("#member-dialog"),f=document.querySelector("#member-form");f.reset();f.elements.id.value=member?.id||"";for(const k of ["name","email","phone","memberCode"])f.elements[k].value=member?.[k]||"";document.querySelector("#member-dialog-title").textContent=member?"Edit member":"Register member";d.showModal()}
-function openBook(book){const d=document.querySelector("#book-dialog"),f=document.querySelector("#book-form");f.reset();f.elements.id.value=book?.id||"";for(const k of ["title","author","isbn","category","quantity"])f.elements[k].value=book?.[k]??(k==="quantity"?1:"");document.querySelector("#book-dialog-title").textContent=book?"Edit book":"Add a book";document.querySelector("#book-error").textContent="";d.showModal()}
-document.addEventListener("click",e=>{const a=e.target.closest("[data-page]");if(a){e.preventDefault();setPage(a.dataset.page)}const b=e.target.closest("[data-action]");if(!b)return;const book=state.books.find(x=>x.id===b.dataset.id);if(b.dataset.action==="export-csv")exportLoans();if(b.dataset.action==="loan-close")document.querySelector("#loan-dialog").close();if(b.dataset.action==="loan-add")openLoan();if(b.dataset.action==="loan-return"){const loan=state.loans.find(l=>l.id===b.dataset.id);if(loan&&!loan.returned&&confirm("Confirm this book has been returned?")){loan.returned=true;loan.returnedAt=new Date().toISOString();const book=state.books.find(x=>x.id===loan.bookId);if(book)book.available+=1;render()}}if(b.dataset.action==="member-add")openMember();if(b.dataset.action==="member-close")document.querySelector("#member-dialog").close();if(b.dataset.action==="member-edit")openMember(state.members.find(m=>m.id===b.dataset.id));if(b.dataset.action==="member-delete"){const m=state.members.find(x=>x.id===b.dataset.id);if(m&&state.loans.some(l=>l.memberId===m.id&&!l.returned))alert("This member has active loans and cannot be deleted.");else if(m&&confirm("Delete this member?")){state.members=state.members.filter(x=>x.id!==m.id);render()}}if(b.dataset.action==="book-add")openBook();if(b.dataset.action==="book-edit")openBook(book);if(b.dataset.action==="book-close")document.querySelector("#book-dialog").close();if(b.dataset.action==="book-delete"&&book&&confirm(`Delete "${book.title}" from the catalogue?`)){if(state.loans.some(l=>l.bookId===book.id&&!l.returned)){alert("This book has active loans and cannot be deleted.");return}state.books=state.books.filter(x=>x.id!==book.id);render()}});
-document.addEventListener("input",e=>{if(e.target.id==="member-search"){state.memberQuery=e.target.value;const p=e.target.selectionStart;render();const x=document.querySelector("#member-search");x.focus();x.setSelectionRange(p,p)}if(e.target.id==="book-search"){state.bookQuery=e.target.value;const pos=e.target.selectionStart;render();const input=document.querySelector("#book-search");input.focus();input.setSelectionRange(pos,pos)}});
-document.addEventListener("submit",e=>{if(e.target.id==="loan-form"){e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),book=state.books.find(b=>b.id===d.bookId),member=state.members.find(m=>m.id===d.memberId);if(!book||!member||book.available<1){document.querySelector("#loan-error").textContent="Choose a valid member and an available book.";return}if(!isValidDueDate(d.dueDate)){document.querySelector("#loan-error").textContent="Due date must be today or later.";return}book.available--;state.loans.unshift({id:id(),bookId:book.id,memberId:member.id,issuedAt:new Date().toISOString(),dueDate:d.dueDate,returned:false});document.querySelector("#loan-dialog").close();render();return}if(e.target.id==="member-form"){e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));if(!d.name.trim()||!d.email.trim()){document.querySelector("#member-error").textContent="Name and email are required.";return}if(hasDuplicateEmail(state.members,d.email,d.id)){document.querySelector("#member-error").textContent="A member with this email already exists.";return}const old=state.members.find(m=>m.id===d.id);if(old)Object.assign(old,{name:d.name.trim(),email:d.email.trim(),phone:d.phone.trim(),memberCode:d.memberCode.trim()});else state.members.push({id:id(),name:d.name.trim(),email:d.email.trim(),phone:d.phone.trim(),memberCode:d.memberCode.trim()||"LIB-"+String(state.members.length+1).padStart(4,"0")});document.querySelector("#member-dialog").close();render();return}if(e.target.id!=="book-form")return;e.preventDefault();const f=e.target,data=Object.fromEntries(new FormData(f));const quantity=Number(data.quantity);if(!data.title.trim()||!data.author.trim()||!isValidCopyCount(quantity)){document.querySelector("#book-error").textContent="Enter a title, author and valid positive copy count.";return}const existing=state.books.find(b=>b.id===data.id);if(existing){const borrowed=existing.quantity-existing.available;if(quantity<borrowed){document.querySelector("#book-error").textContent=`There are already ${borrowed} copies on loan. Total copies cannot be lower.`;return}Object.assign(existing,{title:data.title.trim(),author:data.author.trim(),isbn:data.isbn.trim(),category:data.category.trim(),quantity,available:quantity-borrowed})}else state.books.push({id:id(),title:data.title.trim(),author:data.author.trim(),isbn:data.isbn.trim(),category:data.category.trim()||"General",quantity,available:quantity});document.querySelector("#book-dialog").close();render()});
-document.querySelector("#menu-toggle").addEventListener("click",()=>document.querySelector("#sidebar").classList.toggle("open"));window.addEventListener("hashchange",()=>{const p=location.hash.slice(1);if(titles[p]&&p!==state.page)setPage(p)});setPage(titles[location.hash.slice(1)]?location.hash.slice(1):"dashboard");
+let books = loadBooks();
+let editingBookId = "";
+
+function getBookId() {
+  let newId = Date.now();
+  let idExists = true;
+
+  while (idExists) {
+    idExists = false;
+
+    for (let i = 0; i < books.length; i++) {
+      if (books[i].id === newId) {
+        newId = newId + 1;
+        idExists = true;
+        break;
+      }
+    }
+  }
+
+  return newId;
+}
+
+function escapeHTML(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function addBook() {
+  let title = document.getElementById("book-title").value.trim();
+  let author = document.getElementById("book-author").value.trim();
+  let genre = document.getElementById("book-genre").value;
+  let year = document.getElementById("book-year").value;
+  let cover = document.getElementById("book-cover").value.trim();
+  let status = document.getElementById("book-status").value;
+  let message = document.getElementById("form-message");
+
+  if (title === "" || author === "" || genre === "" || year === "") {
+    message.innerHTML = "Please complete all required fields.";
+    return;
+  }
+
+  if (Number(year) < 1000 || Number(year) > new Date().getFullYear()) {
+    message.innerHTML = "Enter a valid publication year.";
+    return;
+  }
+
+  if (cover !== "" && !/^https?:\/\//i.test(cover)) {
+    message.innerHTML = "The cover must be a valid HTTP or HTTPS image URL.";
+    return;
+  }
+
+  if (editingBookId !== "") {
+    for (let i = 0; i < books.length; i++) {
+      if (books[i].id === Number(editingBookId)) {
+        books[i].title = title;
+        books[i].author = author;
+        books[i].genre = genre;
+        books[i].year = year;
+        books[i].cover = cover;
+        books[i].status = status;
+        break;
+      }
+    }
+    message.innerHTML = "Book details updated successfully.";
+  } else {
+    let newBook = {
+      id: getBookId(),
+      title: title,
+      author: author,
+      genre: genre,
+      year: year,
+      cover: cover,
+      status: status
+    };
+
+    books.push(newBook);
+    message.innerHTML = "Book added successfully.";
+  }
+
+  saveBooks(books);
+  clearBookForm();
+  displayBooks();
+}
+
+function clearBookForm() {
+  document.getElementById("book-form").reset();
+  document.getElementById("book-id").value = "";
+  document.getElementById("form-heading").innerHTML = "Add a new book";
+  document.getElementById("save-button").innerHTML = "＋ Add book";
+  editingBookId = "";
+}
+
+function editBook(id) {
+  let selectedBook = books.find(function(book) {
+    return book.id === id;
+  });
+
+  if (selectedBook === undefined) {
+    return;
+  }
+
+  editingBookId = selectedBook.id;
+  document.getElementById("book-id").value = selectedBook.id;
+  document.getElementById("book-title").value = selectedBook.title;
+  document.getElementById("book-author").value = selectedBook.author;
+  document.getElementById("book-genre").value = selectedBook.genre;
+  document.getElementById("book-year").value = selectedBook.year;
+  document.getElementById("book-cover").value = selectedBook.cover;
+  document.getElementById("book-status").value = selectedBook.status;
+  document.getElementById("form-heading").innerHTML = "Edit book details";
+  document.getElementById("save-button").innerHTML = "Save changes";
+  document.getElementById("form-message").innerHTML = "Update the details and save your changes.";
+  document.getElementById("book-title").focus();
+}
+
+function changeStatus(id) {
+  let selectedBook = books.find(function(book) {
+    return book.id === id;
+  });
+
+  if (selectedBook === undefined) {
+    return;
+  }
+
+  if (selectedBook.status === "Available") {
+    selectedBook.status = "Borrowed";
+  } else {
+    selectedBook.status = "Available";
+  }
+
+  saveBooks(books);
+  displayBooks();
+}
+
+function deleteBook(id) {
+  let selectedBook = books.find(function(book) {
+    return book.id === id;
+  });
+
+  if (selectedBook === undefined) {
+    return;
+  }
+
+  let answer = confirm("Are you sure you want to delete " + selectedBook.title + "?");
+
+  if (answer === true) {
+    books = books.filter(function(book) {
+      return book.id !== id;
+    });
+
+    saveBooks(books);
+    displayBooks();
+  }
+}
+
+function displayBooks() {
+  let bookList = document.getElementById("book-list");
+  let searchText = document.getElementById("book-search").value.toLowerCase().trim();
+  let selectedGenre = document.getElementById("genre-filter").value;
+  let selectedStatus = document.getElementById("status-filter").value;
+  let sortType = document.getElementById("sort-books").value;
+
+  let filteredBooks = books.filter(function(book) {
+    let matchesSearch = book.title.toLowerCase().includes(searchText) ||
+      book.author.toLowerCase().includes(searchText);
+    let matchesGenre = selectedGenre === "All" || book.genre === selectedGenre;
+    let matchesStatus = selectedStatus === "All" || book.status === selectedStatus;
+
+    return matchesSearch && matchesGenre && matchesStatus;
+  });
+
+  if (sortType === "az") {
+    filteredBooks.sort(function(a, b) {
+      return a.title.localeCompare(b.title);
+    });
+  } else if (sortType === "year") {
+    filteredBooks.sort(function(a, b) {
+      return Number(b.year) - Number(a.year);
+    });
+  } else {
+    filteredBooks.sort(function(a, b) {
+      return b.id - a.id;
+    });
+  }
+
+  let bookCards = "";
+
+  for (let i = 0; i < filteredBooks.length; i++) {
+    let book = filteredBooks[i];
+    let coverHTML = "";
+
+    if (book.cover !== "") {
+      coverHTML = '<img class="book-cover" src="' + escapeHTML(book.cover) + '" alt="Cover of ' + escapeHTML(book.title) + '">';
+    } else {
+      coverHTML = '<div class="cover-placeholder"><span>LIBRA</span><strong>' + escapeHTML(book.title) + '</strong><small>' + escapeHTML(book.author) + '</small></div>';
+    }
+
+    let statusClass = book.status === "Available" ? "available" : "borrowed";
+    let nextStatus = book.status === "Available" ? "Mark as borrowed" : "Mark as available";
+
+    bookCards = bookCards +
+      '<article class="book-card">' +
+        '<div class="cover-area">' + coverHTML + '</div>' +
+        '<div class="book-details">' +
+          '<span class="book-genre">' + escapeHTML(book.genre) + '</span>' +
+          '<h3>' + escapeHTML(book.title) + '</h3>' +
+          '<p class="book-author">by ' + escapeHTML(book.author) + '</p>' +
+          '<div class="book-meta"><span>Published</span><strong>' + escapeHTML(book.year) + '</strong></div>' +
+          '<div class="book-card-bottom"><span class="status ' + statusClass + '">' + escapeHTML(book.status) + '</span></div>' +
+          '<div class="book-actions">' +
+            '<button type="button" onclick="changeStatus(' + book.id + ')">' + nextStatus + '</button>' +
+            '<button type="button" onclick="editBook(' + book.id + ')">Edit</button>' +
+            '<button class="delete-action" type="button" onclick="deleteBook(' + book.id + ')">Delete</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  if (filteredBooks.length === 0) {
+    if (books.length === 0) {
+      bookCards = '<div class="empty-state"><span>＋</span><h3>Your library is waiting.</h3><p>Add your first book using the form.</p></div>';
+    } else {
+      bookCards = '<div class="empty-state"><span>⌕</span><h3>No books found.</h3><p>Try another search term or change your filters.</p></div>';
+    }
+  }
+
+  bookList.innerHTML = bookCards;
+  document.getElementById("collection-count").innerHTML = filteredBooks.length + (filteredBooks.length === 1 ? " BOOK" : " BOOKS");
+
+  let availableCount = 0;
+  let borrowedCount = 0;
+
+  for (let i = 0; i < books.length; i++) {
+    if (books[i].status === "Available") {
+      availableCount++;
+    } else if (books[i].status === "Borrowed") {
+      borrowedCount++;
+    }
+  }
+
+  document.getElementById("total-books").innerHTML = books.length;
+  document.getElementById("available-books").innerHTML = availableCount;
+  document.getElementById("borrowed-books").innerHTML = borrowedCount;
+}
+
+displayBooks();
