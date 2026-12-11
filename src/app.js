@@ -1,9 +1,18 @@
 let books = loadBooks();
 let editingBookId = "";
+let lastBookId = Date.now();
 
-// Create a unique ID for each new book.
+// Create a unique ID for each new book during this session.
 function getBookId() {
-  return Date.now();
+  let currentTime = Date.now();
+
+  if (currentTime > lastBookId) {
+    lastBookId = currentTime;
+  } else {
+    lastBookId = lastBookId + 1;
+  }
+
+  return lastBookId;
 }
 
 // Protect book details before placing them inside HTML.
@@ -31,7 +40,15 @@ function addBook() {
     return;
   }
 
-  if (Number(year) < 1000 || Number(year) > 9999) {
+  let yearIsValid = year.length === 4;
+
+  for (let i = 0; i < year.length; i++) {
+    if (year[i] < "0" || year[i] > "9") {
+      yearIsValid = false;
+    }
+  }
+
+  if (yearIsValid === false || Number(year) < 1000 || Number(year) > 9999) {
     message.innerHTML = "Enter a valid four-digit publication year.";
     return;
   }
