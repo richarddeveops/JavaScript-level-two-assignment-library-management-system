@@ -114,7 +114,6 @@ function editBook(id) {
   document.getElementById("form-heading").innerHTML = "Edit book details";
   document.getElementById("save-button").innerHTML = "Save changes";
   document.getElementById("form-message").innerHTML = "Update the details and save your changes.";
-  document.getElementById("book-title").focus();
 }
 
 function changeStatus(id) {
