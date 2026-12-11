@@ -1,39 +1,27 @@
 let books = loadBooks();
 let editingBookId = "";
 
+// Create a unique ID for each new book.
 function getBookId() {
-  let newId = Date.now();
-  let idExists = true;
-
-  while (idExists) {
-    idExists = false;
-
-    for (let i = 0; i < books.length; i++) {
-      if (books[i].id === newId) {
-        newId = newId + 1;
-        idExists = true;
-        break;
-      }
-    }
-  }
-
-  return newId;
+  return Date.now();
 }
 
+// Protect book details before placing them inside HTML.
 function escapeHTML(value) {
   return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+    .split("&").join("&amp;")
+    .split("<").join("&lt;")
+    .split(">").join("&gt;")
+    .split('"').join("&quot;")
+    .split("'").join("&#39;");
 }
 
+// Add a new book or save changes to an existing book.
 function addBook() {
   let title = document.getElementById("book-title").value.trim();
   let author = document.getElementById("book-author").value.trim();
   let genre = document.getElementById("book-genre").value;
-  let year = document.getElementById("book-year").value;
+  let year = document.getElementById("book-year").value.trim();
   let cover = document.getElementById("book-cover").value.trim();
   let status = document.getElementById("book-status").value;
   let message = document.getElementById("form-message");
@@ -43,29 +31,30 @@ function addBook() {
     return;
   }
 
-  if (!/^\d{4}$/.test(year) || Number(year) < 1000) {
+  if (Number(year) < 1000 || Number(year) > 9999) {
     message.innerHTML = "Enter a valid four-digit publication year.";
     return;
   }
 
-  if (cover !== "" && !/^https?:\/\//i.test(cover)) {
-    message.innerHTML = "The cover must be a valid HTTP or HTTPS image URL.";
+  if (cover !== "" && cover.indexOf("http://") !== 0 && cover.indexOf("https://") !== 0) {
+    message.innerHTML = "The cover must start with http:// or https://.";
     return;
   }
 
   if (editingBookId !== "") {
-    for (let i = 0; i < books.length; i++) {
-      if (books[i].id === Number(editingBookId)) {
-        books[i].title = title;
-        books[i].author = author;
-        books[i].genre = genre;
-        books[i].year = year;
-        books[i].cover = cover;
-        books[i].status = status;
-        break;
-      }
+    let selectedBook = books.find(function(book) {
+      return book.id === Number(editingBookId);
+    });
+
+    if (selectedBook !== undefined) {
+      selectedBook.title = title;
+      selectedBook.author = author;
+      selectedBook.genre = genre;
+      selectedBook.year = year;
+      selectedBook.cover = cover;
+      selectedBook.status = status;
+      message.innerHTML = "Book details updated successfully.";
     }
-    message.innerHTML = "Book details updated successfully.";
   } else {
     let newBook = {
       id: getBookId(),
@@ -86,6 +75,7 @@ function addBook() {
   displayBooks();
 }
 
+// Clear the form and leave edit mode.
 function clearBookForm() {
   document.getElementById("book-form").reset();
   document.getElementById("book-id").value = "";
@@ -94,6 +84,7 @@ function clearBookForm() {
   editingBookId = "";
 }
 
+// Load a selected book into the form for editing.
 function editBook(id) {
   let selectedBook = books.find(function(book) {
     return book.id === id;
@@ -116,6 +107,7 @@ function editBook(id) {
   document.getElementById("form-message").innerHTML = "Update the details and save your changes.";
 }
 
+// Change a book from Available to Borrowed, or back again.
 function changeStatus(id) {
   let selectedBook = books.find(function(book) {
     return book.id === id;
@@ -135,6 +127,7 @@ function changeStatus(id) {
   displayBooks();
 }
 
+// Delete a book after the user confirms the action.
 function deleteBook(id) {
   let selectedBook = books.find(function(book) {
     return book.id === id;
@@ -156,6 +149,7 @@ function deleteBook(id) {
   }
 }
 
+// Display books using the search, genre, status and sorting controls.
 function displayBooks() {
   let bookList = document.getElementById("book-list");
   let searchText = document.getElementById("book-search").value.toLowerCase().trim();
@@ -174,9 +168,9 @@ function displayBooks() {
   });
 
   if (sortType === "az") {
-    filteredBooks.sort(function(a, b) {
-      let firstTitle = a.title.toLowerCase();
-      let secondTitle = b.title.toLowerCase();
+    filteredBooks.sort(function(firstBook, secondBook) {
+      let firstTitle = firstBook.title.toLowerCase();
+      let secondTitle = secondBook.title.toLowerCase();
 
       if (firstTitle < secondTitle) {
         return -1;
@@ -189,12 +183,12 @@ function displayBooks() {
       return 0;
     });
   } else if (sortType === "year") {
-    filteredBooks.sort(function(a, b) {
-      return Number(b.year) - Number(a.year);
+    filteredBooks.sort(function(firstBook, secondBook) {
+      return Number(secondBook.year) - Number(firstBook.year);
     });
   } else {
-    filteredBooks.sort(function(a, b) {
-      return b.id - a.id;
+    filteredBooks.sort(function(firstBook, secondBook) {
+      return secondBook.id - firstBook.id;
     });
   }
 
