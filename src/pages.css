@@ -1,0 +1,46 @@
+/* Dedicated page layouts and shared persistent theme */
+.page-main { display: flex; flex-direction: column; }
+.page-topbar { margin-bottom: 25px; }
+.page-panel { margin-bottom: 18px; }
+.page-panel .book-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.page-panel .book-card h3 a { color: inherit; text-decoration: none; }
+.page-panel .book-card h3 a:hover { color: var(--green); }
+.book-cover-link { display: block; text-decoration: none; }
+.text-link, .back-link { color: var(--green); font-size: 10px; font-weight: 800; text-decoration: none; }
+.text-link:hover, .back-link:hover { text-decoration: underline; }
+.add-panel { width: min(760px, 100%); }
+.add-panel form { max-width: 570px; }
+.add-panel .form-row { grid-template-columns: 1fr 1fr; }
+.settings-panel { width: min(850px, 100%); }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; border-top: 1px solid var(--line); }
+.settings-row strong { color: var(--ink); font-size: 12px; }
+.settings-row p { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.settings-theme { min-width: 170px; }
+.settings-version { color: var(--muted-soft); font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+.book-detail-layout { display: grid; grid-template-columns: minmax(190px, 280px) minmax(0, 1fr); gap: 42px; align-items: start; padding: 25px 0 10px; }
+.detail-art { min-height: 300px; display: flex; justify-content: center; align-items: flex-start; }
+.detail-cover { width: min(100%, 245px); max-height: 360px; object-fit: contain; border-radius: 7px; box-shadow: 0 18px 35px rgba(0,0,0,.15); }
+.detail-copy h1 { margin: 10px 0 7px; color: var(--ink); font: 600 clamp(28px, 4vw, 42px)/1.12 var(--serif); }
+.detail-author { margin: 0 0 18px; color: var(--muted); font-size: 12px; }
+.detail-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 25px 0; }
+.detail-facts div { padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-soft); }
+.detail-facts dt { color: var(--muted); font-size: 9px; }
+.detail-facts dd { margin: 7px 0 0; color: var(--ink); font-size: 12px; font-weight: 800; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.detail-actions a { display: inline-flex; align-items: center; text-decoration: none; }
+.detail-actions .delete-action { color: var(--red); }
+body.dark-theme { color-scheme: dark; --page:#151b17; --surface:#1d2620; --surface-soft:#222d25; --surface-hover:#29372d; --ink:#e8eee8; --muted:#a0ada2; --muted-soft:#77867a; --line:#303d33; --green:#91b99a; --green-dark:#789f81; --green-soft:#293a2e; --sage:#9ab49d; --amber:#d4a16f; --red:#e08f84; --shadow:0 8px 24px rgba(0,0,0,.12); }
+body.dark-theme .brand-mark { background:#315b3c; color:#f4f8f3; }
+body.dark-theme .topbar-action { border-color:#557c5d; background:#315b3c; color:#f4f8f3; }
+body.dark-theme .button.primary { color:#142018; background:#9ab99f; }
+body.dark-theme .status.available { background:#294333; color:#a8d4b1; }
+body.dark-theme .status.borrowed { background:#493727; color:#e5b98c; }
+body.dark-theme .book-genre { color:#b7d8bd; }
+body.dark-theme .book-card:hover { border-color:#4c6651; }
+body.dark-theme .empty-state { border-color:#46574a; }
+body.dark-theme .stat-available .stat-icon { background:#293d30; color:#9bc9a5; }
+body.dark-theme .stat-borrowed .stat-icon { background:#453526; color:#e0b181; }
+@media (max-width:1150px) { .page-panel .book-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:850px) { .page-panel .book-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:600px) { .page-topbar { align-items:flex-start; } .page-panel .book-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .book-detail-layout { grid-template-columns:1fr; gap:20px; } .detail-art { min-height:0; } .detail-cover { max-height:300px; } .settings-row { align-items:flex-start; flex-direction:column; } }
+@media (max-width:370px) { .page-panel .book-grid { grid-template-columns:1fr; } }
