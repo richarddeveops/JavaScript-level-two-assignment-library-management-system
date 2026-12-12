@@ -81,13 +81,22 @@ function updateStatistics() {
   if (borrowed !== null) borrowed.innerHTML = borrowedCount;
 }
 
+function makeFallbackCover() {
+  return '<div class="cover-placeholder">' +
+    '<span class="fallback-brand">LIBRA</span>' +
+    '<strong>Cover unavailable</strong>' +
+    '<small>Please update this book cover</small>' +
+    '</div>';
+}
+
 function makeBookCard(book) {
   let cover = "";
 
   if (book.cover !== "") {
-    cover = '<img class="book-cover" src="' + escapeHTML(book.cover) + '" alt="Cover of ' + escapeHTML(book.title) + '">';
+    cover = '<img class="book-cover" src="' + book.cover +
+      '" onerror="this.parentElement.innerHTML = makeFallbackCover();" alt="Book cover">';
   } else {
-    cover = '<div class="cover-placeholder"><span>LIBRA</span><strong>' + escapeHTML(book.title) + '</strong><small>' + escapeHTML(book.author) + '</small></div>';
+    cover = makeFallbackCover();
   }
 
   let statusClass = book.status === "Available" ? "available" : "borrowed";
