@@ -2,8 +2,14 @@ let books = loadBooks();
 let editingBookId = "";
 
 function getSelectedBookId() {
-  let pageAddress = new URLSearchParams(window.location.search);
-  return Number(pageAddress.get("id"));
+  let pageAddress = window.location.search;
+  let idPosition = pageAddress.indexOf("id=");
+
+  if (idPosition === -1) {
+    return 0;
+  }
+
+  return Number(pageAddress.slice(idPosition + 3));
 }
 
 function findBook(id) {
@@ -33,7 +39,11 @@ function changeTheme() {
   let isDark = themeToggle !== null ? themeToggle.checked : settingsToggle.checked;
 
   localStorage.setItem("libra-theme", isDark ? "dark" : "light");
-  document.body.classList.toggle("dark-theme", isDark);
+  if (isDark === true) {
+    document.body.classList.add("dark-theme");
+  } else {
+    document.body.classList.remove("dark-theme");
+  }
 
   if (themeToggle !== null) themeToggle.checked = isDark;
   if (settingsToggle !== null) settingsToggle.checked = isDark;
