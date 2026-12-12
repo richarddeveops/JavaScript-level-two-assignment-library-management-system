@@ -33,11 +33,11 @@
     <main class="library page-main">
       <header class="topbar page-topbar"><div><span class="eyebrow">YOUR READING SPACE</span><h1>My collection.</h1><p>Browse and manage your saved books.</p></div><a class="topbar-action" href="add-book.html"><span>＋</span> Add a book</a></header>
       <section class="panel page-panel collection-panel">
-  <div class="section-heading collection-heading"><div><span class="eyebrow">YOUR READING SPACE</span><h2>All books</h2><p class="panel-intro">Search, filter and manage every title in your collection.</p></div><span class="collection-count" id="collection-count">0 BOOKS</span></div>
+  <div class="section-heading collection-heading"><div><span class="eyebrow">YOUR READING SPACE</span><h2>All books</h2><p class="panel-intro">Search, filter and manage every title in your collection.</p></div></div>
   <div class="collection-tools"><div class="search-box"><span>⌕</span><input id="book-search" type="text" placeholder="Search by title or author..." onkeyup="displayBooks()"></div>
   <div class="filters"><select id="genre-filter" aria-label="Filter by genre" onchange="displayBooks()"><option value="All">All genres</option><option>Fiction</option><option>Technology</option><option>Science</option><option>History</option><option>Biography</option><option>Education</option><option>Business</option><option>Personal Development</option><option>Other</option></select>
   <select id="status-filter" aria-label="Filter by status" onchange="displayBooks()"><option value="All">All statuses</option><option>Available</option><option>Borrowed</option></select>
-  <select id="sort-books" aria-label="Sort books" onchange="displayBooks()"><option value="newest">Recently added</option><option value="az">Title A–Z</option><option value="year">Publication year</option></select></div></div>
+  <select id="sort-books" aria-label="Sort books" onchange="displayBooks()"><option value="newest">Recently added</option><option value="az">Title A–Z</option><option value="year">Publication year</option></select></div><span class="collection-count" id="collection-count">0 BOOKS</span></div>
   <div id="book-list" class="book-grid"></div>
 </section>
       <footer class="footer">LIBRA · A HOME FOR YOUR BOOK COLLECTION</footer>
