@@ -6,15 +6,15 @@ function getSelectedBookId() {
   let idPosition = pageAddress.indexOf("id=");
 
   if (idPosition === -1) {
-    return 0;
+    return "";
   }
 
-  return Number(pageAddress.slice(idPosition + 3));
+  return pageAddress.slice(idPosition + 3);
 }
 
 function findBook(id) {
   return books.find(function(book) {
-    return book.id === id;
+    return String(book.id) === String(id);
   });
 }
 
@@ -81,8 +81,10 @@ function updateStatistics() {
   if (borrowed !== null) borrowed.innerHTML = borrowedCount;
 }
 
-function makeFallbackCover() {
-  return '<div class="cover-placeholder">' +
+function makeFallbackCover(extraClass) {
+  let coverClass = extraClass === undefined ? "" : " " + extraClass;
+
+  return '<div class="cover-placeholder' + coverClass + '">' +
     '<span class="fallback-brand">LIBRA</span>' +
     '<strong>Cover unavailable</strong>' +
     '<small>Please update this book cover</small>' +
@@ -220,7 +222,7 @@ function addBook() {
     }
   } else {
     books.push({
-      id: Date.now(),
+      id: crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2, 9),
       title: title,
       author: author,
       genre: genre,
@@ -231,6 +233,8 @@ function addBook() {
   }
 
   saveBooks(books);
+  let form = document.getElementById("book-form");
+  if (form !== null) form.reset();
   window.location.href = "library.html";
 }
 
@@ -249,7 +253,7 @@ function prepareBookForm() {
   if (form === null) return;
 
   let selectedId = getSelectedBookId();
-  if (selectedId > 0) {
+  if (selectedId !== "") {
     let book = findBook(selectedId);
     if (book === undefined) return;
 
@@ -283,7 +287,7 @@ function deleteBook(id) {
   let answer = confirm("Are you sure you want to delete " + selectedBook.title + "?");
   if (answer === true) {
     books = books.filter(function(book) {
-      return book.id !== id;
+      return String(book.id) !== String(id);
     });
     saveBooks(books);
     window.location.href = "library.html";
@@ -301,8 +305,8 @@ function displayBookDetails() {
   }
 
   let cover = book.cover !== ""
-    ? '<img class="detail-cover" src="' + escapeHTML(book.cover) + '" alt="Cover of ' + escapeHTML(book.title) + '">'
-    : '<div class="detail-cover cover-placeholder"><span>LIBRA</span><strong>' + escapeHTML(book.title) + '</strong></div>';
+    ? '<img class="detail-cover" src="' + escapeHTML(book.cover) + '" onerror="this.outerHTML = makeFallbackCover(\'detail-cover\');" alt="Cover of ' + escapeHTML(book.title) + '">'
+    : makeFallbackCover("detail-cover");
 
   details.innerHTML = '<div class="detail-art">' + cover + '</div><div class="detail-copy">' +
     '<span class="eyebrow">BOOK INFORMATION</span><h1>' + escapeHTML(book.title) + '</h1>' +
