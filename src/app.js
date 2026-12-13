@@ -144,9 +144,7 @@ function displayBooks() {
       return Number(b.year) - Number(a.year);
     });
   } else {
-    filteredBooks.sort(function(a, b) {
-      return b.id - a.id;
-    });
+    filteredBooks.reverse();
   }
 
   let cards = "";
@@ -170,9 +168,7 @@ function displayRecentBooks() {
   if (recentList === null) return;
 
   let recentBooks = books.slice();
-  recentBooks.sort(function(a, b) {
-    return b.id - a.id;
-  });
+  recentBooks.reverse();
 
   let cards = "";
   for (let i = 0; i < recentBooks.length && i < 4; i++) {
