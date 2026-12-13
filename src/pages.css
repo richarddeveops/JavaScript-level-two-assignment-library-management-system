@@ -835,3 +835,312 @@ body .library .page-panel .book-actions button:active,
     transparent 11px);
   opacity: .72;
 }
+
+
+/* --------------------------------------------------------------------------
+   Libra — semantic status, sticky collection tools and interaction hierarchy
+   -------------------------------------------------------------------------- */
+:root {
+  --amber: #b8822e;
+  --amber-soft: rgba(184, 130, 46, .12);
+  --emerald-status: #286044;
+  --emerald-status-bg: #e7f1e9;
+  --danger-soft: #fbefed;
+}
+body:has(#theme-toggle:checked) {
+  --amber: #d4a359;
+  --amber-soft: rgba(212, 163, 89, .16);
+  --emerald-status: #a8d3b0;
+  --emerald-status-bg: #293f31;
+  --danger-soft: #442d2b;
+}
+
+/* Editorial hierarchy and aligned numeric information. */
+.topbar h1,
+.section-heading h2,
+body .library .page-panel .book-details h3,
+.detail-copy h1,
+.detail-copy h2,
+.sidebar-note strong,
+body .library .page-panel .empty-state h3 {
+  font-family: var(--serif);
+}
+body .library .page-panel .book-details h3 {
+  font-size: 16px;
+  line-height: 1.28;
+  letter-spacing: -.02em;
+}
+.stat-card strong,
+.stat-label,
+.collection-count,
+.book-meta,
+.book-meta strong,
+.detail-facts dd,
+.detail-facts dt {
+  font-variant-numeric: tabular-nums;
+}
+button, input, select, textarea, .filters, .book-genre, .status, .book-actions {
+  font-family: var(--sans);
+}
+
+/* Distinct, quickly scannable availability states. */
+body .library .page-panel .status.available {
+  border: 1px solid rgba(40, 96, 68, .18);
+  background: var(--emerald-status-bg);
+  color: var(--emerald-status);
+}
+body .library .page-panel .status.borrowed {
+  border: 1px solid rgba(184, 130, 46, .25);
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+body:has(#theme-toggle:checked) .library .page-panel .status.available {
+  border-color: rgba(168, 211, 176, .22);
+  background: var(--emerald-status-bg);
+  color: var(--emerald-status);
+}
+body:has(#theme-toggle:checked) .library .page-panel .status.borrowed {
+  border-color: rgba(212, 163, 89, .32);
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+/* Keep the status action prominent; Edit stays quiet and Delete stays deliberate. */
+body .library .page-panel .book-actions button:first-child {
+  min-height: 29px;
+  padding: 6px 10px;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(31, 78, 49, .12);
+  font-weight: 800;
+}
+body .library .page-panel .book-actions button:first-child:hover {
+  border-color: var(--green-dark);
+  background: var(--green-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+body:has(#theme-toggle:checked) .library .page-panel .book-actions button:first-child {
+  border-color: #9bc5a3;
+  background: #9bc5a3;
+  color: #17251b;
+}
+body:has(#theme-toggle:checked) .library .page-panel .book-actions button:first-child:hover {
+  background: #b3d5b9;
+}
+body .library .page-panel .book-actions button:nth-child(2) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+body .library .page-panel .book-actions button:nth-child(2):hover {
+  border-color: var(--line);
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+body .library .page-panel .book-actions button.delete-action {
+  border-color: transparent;
+  background: transparent;
+  color: var(--red);
+}
+body .library .page-panel .book-actions button.delete-action:hover {
+  border-color: rgba(169, 79, 72, .18);
+  background: var(--danger-soft);
+  color: var(--red);
+}
+
+/* On the detail page, Change status is the main action, not Edit or Delete. */
+.detail-actions .button.primary {
+  order: 2;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+}
+.detail-actions .button.primary:hover {
+  border-color: var(--line);
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+.detail-actions .button.secondary:not(.delete-action) {
+  order: 1;
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(31, 78, 49, .13);
+}
+.detail-actions .button.secondary:not(.delete-action):hover {
+  background: var(--green-dark);
+  color: #fff;
+}
+.detail-actions .delete-action {
+  order: 3;
+  border-color: transparent;
+  background: transparent;
+  color: var(--red);
+}
+.detail-actions .delete-action:hover {
+  border-color: rgba(169, 79, 72, .18);
+  background: var(--danger-soft);
+  color: var(--red);
+}
+body:has(#theme-toggle:checked) .detail-actions .button.secondary:not(.delete-action) {
+  border-color: #9bc5a3;
+  background: #9bc5a3;
+  color: #17251b;
+}
+
+/* Sticky search and filters: remains available as the collection scrolls. */
+.collection-panel .collection-tools {
+  position: sticky;
+  top: 12px;
+  z-index: 20;
+  padding: 12px;
+  margin: 0 -12px 18px;
+  border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 7px 22px rgba(18, 30, 21, .055), inset 0 1px 0 rgba(255,255,255,.55);
+}
+body:has(#theme-toggle:checked) .collection-panel .collection-tools {
+  border-color: rgba(190, 211, 193, .13);
+  background: rgba(29, 38, 32, .82);
+  box-shadow: 0 8px 25px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.collection-panel .collection-tools .search-box {
+  background: var(--surface-soft);
+}
+@media (max-width: 600px) {
+  .collection-panel .collection-tools {
+    top: 8px;
+    margin-right: -7px;
+    margin-left: -7px;
+    padding: 9px;
+  }
+}
+
+/* High-contrast keyboard focus across every interactive control. */
+:where(button, a, input, select, textarea, [role="button"], .theme-switch):focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px rgba(52, 168, 115, .25);
+}
+.search-box:focus-within,
+.collection-tools .search-box:focus-within {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(52, 168, 115, .25);
+}
+.search-box input:focus-visible { outline: none; box-shadow: none; }
+button:active,
+.button:active,
+.book-actions button:active,
+.topbar-action:active {
+  transform: scale(.98);
+}
+
+/* Consistent amber literary accents for the quote and selected navigation. */
+.sidebar-note {
+  border-left: 2px solid var(--amber);
+}
+.sidebar-note-icon { color: var(--amber); }
+.nav-link.active {
+  position: relative;
+  background: var(--green-soft);
+  box-shadow: inset 2px 0 0 var(--amber);
+}
+.nav-link.active .nav-icon { color: var(--amber); }
+
+/* Purposeful empty states, including the dashboard's recent-books panel. */
+body .library .page-panel .empty-state {
+  min-height: 235px;
+  gap: 3px;
+  border: 1px dashed color-mix(in srgb, var(--amber) 38%, var(--line));
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(212, 163, 89, .065), transparent 68%),
+    var(--surface-soft);
+}
+body .library .page-panel .empty-state > span,
+body .library .page-panel .empty-state:not(:has(> span))::before {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin: 0 0 8px;
+  border: 1px solid color-mix(in srgb, var(--amber) 28%, var(--line));
+  border-radius: 50%;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 19px;
+}
+body .library .page-panel .empty-state:not(:has(> span))::before {
+  content: "✦";
+}
+body .library .page-panel .empty-state h3 {
+  margin: 4px 0 5px;
+  font: 600 24px/1.15 var(--serif);
+  letter-spacing: -.025em;
+}
+body .library .page-panel .empty-state p {
+  max-width: 320px;
+  font-size: 10px;
+  line-height: 1.7;
+}
+body:has(#theme-toggle:checked) .library .page-panel .empty-state {
+  border-color: rgba(212, 163, 89, .3);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(212, 163, 89, .08), transparent 68%),
+    var(--surface-soft);
+}
+
+/* The image itself receives the shadow; this overlay draws the book's spine. */
+body .library .page-panel .cover-area::before { content: none; }
+body .library .page-panel .cover-area::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0 auto 0 0;
+  width: 8px;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(0, 0, 0, .42) 0,
+    rgba(255, 255, 255, .23) 2px,
+    rgba(0, 0, 0, .12) 4px,
+    transparent 8px);
+  opacity: .78;
+}
+body .library .page-panel .book-cover {
+  filter: drop-shadow(0 12px 24px -8px rgba(0, 0, 0, .55));
+}
+body .library .page-panel .book-card {
+  box-shadow:
+    0 5px 16px rgba(24, 35, 27, .055),
+    inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+body .library .page-panel .book-card:hover {
+  box-shadow:
+    0 16px 34px -12px rgba(0, 0, 0, .22),
+    0 0 0 1px rgba(52, 168, 115, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+.detail-art .detail-cover {
+  filter: drop-shadow(0 12px 24px -8px rgba(0, 0, 0, .55));
+}
+.detail-art .cover-placeholder {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.045) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.018) 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 50% 0%, rgba(212,163,89,.18), transparent 70%),
+    linear-gradient(145deg, #526b55, #263e30);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:active, .button:active, .book-actions button:active, .topbar-action:active {
+    transform: none;
+  }
+}
