@@ -14,6 +14,9 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="src/pages.css">
   <link rel="stylesheet" href="src/navigation.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="src/motion.css">
 </head>
 <body>
 <header class="site-header">
@@ -29,8 +32,8 @@
   </nav>
 </header>
 <main class="library page-main">
-  <header class="topbar page-topbar"><div><span class="eyebrow">YOUR CATALOGUE</span><h1>Add a book.</h1><p>Give a new title a place in your library.</p></div></header>
-  <section class="panel page-panel form-panel add-panel">
+  <header class="animate__animated animate__fadeIn topbar page-topbar"><div><span class="eyebrow">YOUR CATALOGUE</span><h1>Add a book.</h1><p>Give a new title a place in your library.</p></div></header>
+  <section class="panel page-panel form-panel add-panel" data-aos="fade-up" data-aos-delay="50">
     <div class="section-heading"><div><span class="eyebrow">YOUR CATALOGUE</span><h2 id="form-heading">Add a new book</h2><p class="panel-intro">Enter the details below to add a title to your personal collection.</p></div><span class="heading-icon">＋</span></div>
     <form id="book-form" onsubmit="addBook(); return false;">
       <label for="book-title">Book title <span>*</span></label><input id="book-title" type="text" placeholder="e.g. Things Fall Apart" required>
@@ -49,5 +52,9 @@
 </main>
 <script src="src/storage.js"></script>
 <script src="src/app.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 600, once: true, offset: 40 });
+</script>
 </body>
 </html>
