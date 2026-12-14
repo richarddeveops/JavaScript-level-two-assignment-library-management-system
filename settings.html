@@ -14,6 +14,9 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="src/pages.css">
   <link rel="stylesheet" href="src/navigation.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="src/motion.css">
 </head>
 <body>
 <header class="site-header">
@@ -29,8 +32,8 @@
   </nav>
 </header>
 <main class="library page-main">
-  <header class="topbar page-topbar"><div><span class="eyebrow">PREFERENCES</span><h1>Settings.</h1><p>Make Libra feel right for your reading workflow.</p></div></header>
-  <section class="panel page-panel settings-panel" id="settings-content">
+  <header class="animate__animated animate__fadeIn topbar page-topbar"><div><span class="eyebrow">PREFERENCES</span><h1>Settings.</h1><p>Make Libra feel right for your reading workflow.</p></div></header>
+  <section class="panel page-panel settings-panel" id="settings-content" data-aos="fade-up" data-aos-delay="50">
     <div class="section-heading"><div><span class="eyebrow">PERSONALISE LIBRA</span><h2>Appearance</h2><p class="panel-intro">Use the theme button in the top navigation to switch between light and dark appearance. Your choice is saved in this browser and follows you across every page.</p></div></div>
     <div class="settings-row"><div><strong>Theme preference</strong><p>Libra remembers your selected appearance using browser local storage.</p></div><span class="settings-version">SAVED LOCALLY</span></div>
     <div class="settings-row"><div><strong>About Libra</strong><p>A personal digital library built with HTML, CSS, JavaScript and browser local storage.</p></div><span class="settings-version">LIBRA 1.0</span></div>
@@ -39,5 +42,9 @@
 </main>
 <script src="src/storage.js"></script>
 <script src="src/app.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 600, once: true, offset: 40 });
+</script>
 </body>
 </html>
