@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Libra open book">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#143d2b" stroke="#d4a359" stroke-width="2"/>
+  <path d="M12 20.5c7.8-2.4 14.4-.8 20 4.1v23c-5.6-4.9-12.2-6.5-20-4.1z" fill="#fff8e9" stroke="#fff8e9" stroke-linejoin="round" stroke-width="1.5"/>
+  <path d="M52 20.5c-7.8-2.4-14.4-.8-20 4.1v23c5.6-4.9 12.2-6.5 20-4.1z" fill="#fff8e9" stroke="#fff8e9" stroke-linejoin="round" stroke-width="1.5"/>
+  <path d="M32 24.8v23" fill="none" stroke="#143d2b" stroke-linecap="round" stroke-width="2"/>
+  <path d="M17 27.5c4.2-.8 7.7-.2 11 1.7M17 33c4.2-.8 7.7-.2 11 1.7M47 27.5c-4.2-.8-7.7-.2-11 1.7M47 33c-4.2-.8-7.7-.2-11 1.7" fill="none" stroke="#c9b99d" stroke-linecap="round" stroke-width="1.4"/>
+  <path d="M43 9h7v14l-3.5-2.8L43 23z" fill="#d4a359"/>
+</svg>
