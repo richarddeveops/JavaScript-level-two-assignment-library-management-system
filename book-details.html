@@ -14,6 +14,9 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="src/pages.css">
   <link rel="stylesheet" href="src/navigation.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="src/motion.css">
 </head>
 <body>
 <header class="site-header">
@@ -29,11 +32,15 @@
   </nav>
 </header>
 <main class="library page-main">
-  <header class="topbar page-topbar"><div><span class="eyebrow">YOUR CATALOGUE</span><h1>Book details.</h1><p>Explore the information saved for this title.</p></div></header>
-  <section class="panel page-panel"><a class="back-link" href="library.html">← Back to my collection</a><div id="book-detail-content" class="book-detail-layout"></div></section>
+  <header class="animate__animated animate__fadeIn topbar page-topbar"><div><span class="eyebrow">YOUR CATALOGUE</span><h1>Book details.</h1><p>Explore the information saved for this title.</p></div></header>
+  <section class="panel page-panel" data-aos="fade-up" data-aos-delay="50"><a class="back-link" href="library.html">← Back to my collection</a><div id="book-detail-content" class="book-detail-layout"></div></section>
   <footer class="footer">LIBRA · A HOME FOR YOUR BOOK COLLECTION</footer>
 </main>
 <script src="src/storage.js"></script>
 <script src="src/app.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 600, once: true, offset: 40 });
+</script>
 </body>
 </html>
