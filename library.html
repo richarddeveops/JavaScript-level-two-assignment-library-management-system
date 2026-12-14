@@ -14,6 +14,9 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="src/pages.css">
   <link rel="stylesheet" href="src/navigation.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="src/motion.css">
 </head>
 <body>
 <header class="site-header">
@@ -29,10 +32,10 @@
   </nav>
 </header>
 <main class="library page-main">
-  <header class="topbar page-topbar"><div><span class="eyebrow">YOUR READING SPACE</span><h1>My collection.</h1><p>Browse and manage your saved books.</p></div><a class="topbar-action" href="add-book.html"><span>＋</span> Add a book</a></header>
-  <section class="panel page-panel collection-panel">
+  <header class="animate__animated animate__fadeIn topbar page-topbar"><div><span class="eyebrow">YOUR READING SPACE</span><h1>My collection.</h1><p>Browse and manage your saved books.</p></div><a class="topbar-action" href="add-book.html"><span>＋</span> Add a book</a></header>
+  <section class="panel page-panel collection-panel" data-aos="fade-up">
     <div class="section-heading collection-heading"><div><span class="eyebrow">YOUR READING SPACE</span><h2>All books</h2><p class="panel-intro">Search, filter and manage every title in your collection.</p></div></div>
-    <div class="collection-tools">
+    <div class="collection-tools" data-aos="fade-up" data-aos-delay="50">
       <div class="search-box"><span>⌕</span><input id="book-search" type="text" placeholder="Search by title or author..." oninput="displayBooks()" aria-label="Search books"></div>
       <div class="filters">
         <select id="genre-filter" aria-label="Filter by genre" onchange="displayBooks()"><option value="All">All genres</option><option>Fiction</option><option>Technology</option><option>Science</option><option>History</option><option>Biography</option><option>Education</option><option>Business</option><option>Personal Development</option><option>Other</option></select>
@@ -41,11 +44,15 @@
       </div>
       <span class="collection-count" id="collection-count">0 BOOKS</span>
     </div>
-    <div id="book-list" class="book-grid"></div>
+    <div id="book-list" class="book-grid" data-aos="fade-up" data-aos-delay="100"></div>
   </section>
   <footer class="footer">LIBRA · A HOME FOR YOUR BOOK COLLECTION</footer>
 </main>
 <script src="src/storage.js"></script>
 <script src="src/app.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 600, once: true, offset: 40 });
+</script>
 </body>
 </html>
