@@ -417,7 +417,7 @@ function startPage() {
   } else if (document.getElementById("book-form") !== null) {
     currentPage = "add";
   } else if (document.getElementById("book-detail-content") !== null) {
-    currentPage = "details";
+    currentPage = "collection";
   } else if (document.getElementById("settings-content") !== null) {
     currentPage = "settings";
   }
