@@ -1,6 +1,6 @@
 const STORAGE_KEY = "libra-books";
 
-// Sample books help demonstrate the library when it is opened for the first time.
+// These sample titles make the library useful when it is opened for the first time.
 const demoBooks = [
   {
     id: 1,
@@ -76,17 +76,19 @@ const demoBooks = [
   }
 ];
 
+// Load saved books. If storage is empty, save and use the sample books.
 function loadBooks() {
   let savedBooks = localStorage.getItem(STORAGE_KEY);
 
-  if (savedBooks === null) {
+  if (!savedBooks) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(demoBooks));
     return demoBooks;
+  } else {
+    return JSON.parse(savedBooks);
   }
-
-  return JSON.parse(savedBooks);
 }
 
+// Save the latest book array in the browser.
 function saveBooks(books) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
 }
