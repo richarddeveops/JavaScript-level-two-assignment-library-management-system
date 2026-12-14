@@ -279,6 +279,8 @@ function addBook() {
 function clearBookForm() {
   document.getElementById("book-form").reset();
   editingBookId = "";
+  document.getElementById("form-heading").innerHTML = "Add a new book";
+  document.getElementById("save-button").innerHTML = "＋ Add book";
   document.getElementById("form-message").innerHTML = "";
 }
 
