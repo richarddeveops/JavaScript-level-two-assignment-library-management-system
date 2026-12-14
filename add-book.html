@@ -32,7 +32,7 @@
   <header class="topbar page-topbar"><div><span class="eyebrow">YOUR CATALOGUE</span><h1>Add a book.</h1><p>Give a new title a place in your library.</p></div></header>
   <section class="panel page-panel form-panel add-panel">
     <div class="section-heading"><div><span class="eyebrow">YOUR CATALOGUE</span><h2 id="form-heading">Add a new book</h2><p class="panel-intro">Enter the details below to add a title to your personal collection.</p></div><span class="heading-icon">＋</span></div>
-    <form id="book-form" onsubmit="event.preventDefault(); addBook();">
+    <form id="book-form" onsubmit="addBook(); return false;">
       <label for="book-title">Book title <span>*</span></label><input id="book-title" type="text" placeholder="e.g. Things Fall Apart" required>
       <label for="book-author">Author <span>*</span></label><input id="book-author" type="text" placeholder="e.g. Chinua Achebe" required>
       <div class="form-row">
