@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#143d2b">
+  <meta name="theme-color" content="#143d2b">
+  <meta name="description" content="Explore the information saved for this title.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
-<meta name="description" content="Explore the information saved for this title.">
   <title>Book details — Libra Digital Library</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,32 +13,27 @@
   <link rel="stylesheet" href="src/books.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="src/pages.css">
+  <link rel="stylesheet" href="src/navigation.css">
 </head>
-<body data-page="details">
-  <div class="app-shell">
-    <aside class="sidebar" aria-label="Main navigation">
-      <a class="brand" href="index.html"><span class="brand-mark">L</span><span class="brand-copy">libra<small>PERSONAL LIBRARY</small></span></a>
-      <div class="sidebar-section">
-        <span class="sidebar-label">WORKSPACE</span>
-        <a class="nav-link" data-link="dashboard" href="index.html"><span class="nav-icon">⌂</span>Overview</a>
-        <a class="nav-link" data-link="library" href="library.html"><span class="nav-icon">▤</span>My collection</a>
-        <a class="nav-link" data-link="add" href="add-book.html"><span class="nav-icon">＋</span>Add a book</a>
-      </div>
-      <div class="sidebar-note"><span class="sidebar-note-icon">✦</span><strong>A little space for every story.</strong><small>Keep your reading world organised.</small></div>
-      <div class="sidebar-bottom">
-        <span class="sidebar-label">PREFERENCES</span>
-        <a class="nav-link" data-link="settings" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
-        <div class="theme-control"><span class="theme-symbol">☼</span><span class="theme-copy">Dark appearance</span><input type="checkbox" id="theme-toggle" onchange="changeTheme()" aria-label="Toggle dark appearance"><label for="theme-toggle" class="theme-switch"><span></span></label></div>
-        <span class="sidebar-version">LIBRA · DIGITAL LIBRARY</span>
-      </div>
-    </aside>
-    <main class="library page-main">
-      <header class="topbar page-topbar"><div><span class="eyebrow">YOUR CATALOGUE</span><h1>Book details.</h1><p>Explore the information saved for this title.</p></div></header>
-      <section class="panel page-panel"><a class="back-link" href="library.html">← Back to my collection</a><div id="book-detail-content" class="book-detail-layout"></div></section>
-      <footer class="footer">LIBRA · A HOME FOR YOUR BOOK COLLECTION</footer>
-    </main>
-  </div>
-  <script src="src/storage.js"></script>
-  <script src="src/app.js"></script>
+<body>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span><span class="brand-copy">libra<small>PERSONAL LIBRARY</small></span></a>
+    <div class="site-links">
+      <a class="nav-link" data-page="overview" href="index.html">Overview</a>
+      <a class="nav-link" data-page="collection" href="library.html">My collection</a>
+      <a class="nav-link" data-page="add" href="add-book.html">＋ Add a book</a>
+      <a class="nav-link" data-page="settings" href="settings.html">Settings</a>
+    </div>
+    <button class="theme-button" id="theme-toggle" type="button" onclick="changeTheme()" aria-label="Toggle light or dark theme">☾ Dark mode</button>
+  </nav>
+</header>
+<main class="library page-main">
+  <header class="topbar page-topbar"><div><span class="eyebrow">YOUR CATALOGUE</span><h1>Book details.</h1><p>Explore the information saved for this title.</p></div></header>
+  <section class="panel page-panel"><a class="back-link" href="library.html">← Back to my collection</a><div id="book-detail-content" class="book-detail-layout"></div></section>
+  <footer class="footer">LIBRA · A HOME FOR YOUR BOOK COLLECTION</footer>
+</main>
+<script src="src/storage.js"></script>
+<script src="src/app.js"></script>
 </body>
 </html>
