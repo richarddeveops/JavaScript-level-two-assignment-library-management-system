@@ -1,2 +1,0 @@
-const KEY="libra-theme";
-export function initTheme(){const select=document.querySelector("#theme-switcher");let saved="blue";try{saved=localStorage.getItem(KEY)||"blue"}catch{}if(!["blue","dark","warm","forest"].includes(saved))saved="blue";document.documentElement.dataset.theme=saved;if(select){select.value=saved;select.addEventListener("change",()=>{const value=select.value;if(!["blue","dark","warm","forest"].includes(value))return;document.documentElement.dataset.theme=value;try{localStorage.setItem(KEY,value)}catch{}})}}

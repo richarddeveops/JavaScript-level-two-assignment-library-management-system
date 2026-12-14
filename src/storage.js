@@ -1,3 +1,92 @@
-const KEY="libra-library-v1";
-export function loadLibrary(){try{const raw=localStorage.getItem(KEY);if(!raw)return{};const data=JSON.parse(raw);return{books:Array.isArray(data.books)?data.books:[],members:Array.isArray(data.members)?data.members:[],loans:Array.isArray(data.loans)?data.loans:[]}}catch(error){console.warn("Library data could not be read:",error);return{}}}
-export function saveLibrary(state){try{localStorage.setItem(KEY,JSON.stringify({books:state.books,members:state.members,loans:state.loans}))}catch(error){console.error("Library data could not be saved:",error);const notice=document.querySelector("#storage-warning");if(notice)notice.hidden=false}}
+const STORAGE_KEY = "libra-books";
+
+// Sample books help demonstrate the library when it is opened for the first time.
+const demoBooks = [
+  {
+    id: 1,
+    title: "Things Fall Apart",
+    author: "Chinua Achebe",
+    genre: "Fiction",
+    year: "1958",
+    cover: "https://covers.openlibrary.org/b/isbn/9780385474542-L.jpg",
+    status: "Available"
+  },
+  {
+    id: 2,
+    title: "Atomic Habits",
+    author: "James Clear",
+    genre: "Personal Development",
+    year: "2018",
+    cover: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+    status: "Available"
+  },
+  {
+    id: 3,
+    title: "Clean Code",
+    author: "Robert C. Martin",
+    genre: "Technology",
+    year: "2008",
+    cover: "https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg",
+    status: "Borrowed"
+  },
+  {
+    id: 4,
+    title: "The Pragmatic Programmer",
+    author: "David Thomas and Andrew Hunt",
+    genre: "Technology",
+    year: "1999",
+    cover: "https://covers.openlibrary.org/b/isbn/9780201616224-L.jpg",
+    status: "Available"
+  },
+  {
+    id: 5,
+    title: "Deep Work",
+    author: "Cal Newport",
+    genre: "Personal Development",
+    year: "2016",
+    cover: "https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg",
+    status: "Borrowed"
+  },
+  {
+    id: 6,
+    title: "Rich Dad Poor Dad",
+    author: "Robert T. Kiyosaki",
+    genre: "Business",
+    year: "1997",
+    cover: "https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg",
+    status: "Available"
+  },
+  {
+    id: 7,
+    title: "The Psychology of Money",
+    author: "Morgan Housel",
+    genre: "Business",
+    year: "2020",
+    cover: "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
+    status: "Available"
+  },
+  {
+    id: 8,
+    title: "The Alchemist",
+    author: "Paulo Coelho",
+    genre: "Fiction",
+    year: "1988",
+    cover: "https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg",
+    status: "Available"
+  }
+];
+
+function loadBooks() {
+  let savedBooks = localStorage.getItem(STORAGE_KEY);
+
+  if (savedBooks === null) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(demoBooks));
+    return demoBooks;
+  }
+
+  return JSON.parse(savedBooks);
+}
+
+function saveBooks(books) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+}
