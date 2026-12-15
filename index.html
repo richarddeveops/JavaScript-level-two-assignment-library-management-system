@@ -1,348 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-</head>
-<link rel="stylesheet" href="style.css">
-<body>
+  </head>
+  <link rel="stylesheet" href="style.css" />
+  <body>
     <h1>Library Management System</h1>
 
     <div>
-        <p id="errorMessage" style="color: red; display: none;"></p>
-        <h3>add book</h3>
-        <label for="bookTitle">Book Title:</label>
-        <input type="text" id="bookTitle" required>
-        <label for="bookAuthor">Author:</label>
-        <input type="text" id="bookAuthor" required>
-        <label for="bookGenre">Genre:</label>
-        <select id="bookGenre">
-            <option value="Fiction">Fiction</option>
-            <option value="Technology">Technology</option>
-            <option value="Science">Science</option>
-            <option value="History">History</option>
-            <option value="Biography">Biography</option>
-            <option value="Mystery">Mystery</option>
-            <option value="Fantasy">Fantasy</option>
-        </select>
-        <label for="bookYear">Publication Year:</label>
-        <input type="number" id="bookYear" required>
-        <label for="bookCover">Book Cover Image URL (optional):</label>
-        <input type="text" id="bookCover">
-        <label for="bookStatus">Status:</label>
-        <select id="bookStatus">
-            <option value="Available">Available</option>
-            <option value="Borrowed">Borrowed</option>
-        </select>
-        <button id="addBookButton" onclick="addBook()">Add Book</button>
+      <p id="errorMessage" style="color: red; display: none"></p>
+      <h3>add book</h3>
+      <label for="bookTitle">Book Title:</label>
+      <input type="text" id="bookTitle" required />
+      <label for="bookAuthor">Author:</label>
+      <input type="text" id="bookAuthor" required />
+      <label for="bookGenre">Genre:</label>
+      <select id="bookGenre">
+        <option value="Fiction">Fiction</option>
+        <option value="Technology">Technology</option>
+        <option value="Science">Science</option>
+        <option value="History">History</option>
+        <option value="Biography">Biography</option>
+        <option value="Mystery">Mystery</option>
+        <option value="Fantasy">Fantasy</option>
+      </select>
+      <label for="bookYear">Publication Year:</label>
+      <input type="number" id="bookYear" required />
+      <label for="bookCover">Book Cover Image URL (optional):</label>
+      <input type="text" id="bookCover" />
+      <label for="bookStatus">Status:</label>
+      <select id="bookStatus">
+        <option value="Available">Available</option>
+        <option value="Borrowed">Borrowed</option>
+      </select>
+      <button id="addBookButton" onclick="addBook()">Add Book</button>
     </div>
 
     <div id="displayBooks"></div>
-    <!-- <script src="script.js"></script> -->
-     <script>
-       const bookTitleInput = document.getElementById("bookTitle");
-const bookAuthorInput = document.getElementById("bookAuthor");
-const bookGenreInput = document.getElementById("bookGenre");
-const bookYearInput = document.getElementById("bookYear");
-const bookCoverInput = document.getElementById("bookCover");
-const bookStatusInput = document.getElementById("bookStatus");
-
-let books = [
-  {
-    id: "1",
-    title: "Things Fall Apart",
-    author: "Chinua Achebe",
-    genre: "Fiction",
-    year: "1958",
-    cover: "https://openlibrary.org",
-    status: "Available"
-  },
-  {
-    id: "2",
-    title: "Atomic Habits",
-    author: "James Clear",
-    genre: "Personal Development",
-    year: "2018",
-    cover: "https://openlibrary.org",
-    status: "Available"
-  },
-  {
-    id: "3",
-    title: "Clean Code",
-    author: "Robert C. Martin",
-    genre: "Technology",
-    year: "2008",
-    cover: "https://openlibrary.org",
-    status: "Borrowed"
-  },
-  {
-    id: "4",
-    title: "The Pragmatic Programmer",
-    author: "David Thomas and Andrew Hunt",
-    genre: "Technology",
-    year: "1999",
-    cover: "https://openlibrary.org",
-    status: "Available"
-  },
-  {
-    id: "5",
-    title: "Deep Work",
-    author: "Cal Newport",
-    genre: "Personal Development",
-    year: "2016",
-    cover: "https://openlibrary.org",
-    status: "Borrowed"
-  },
-  {
-    id: "6",
-    title: "Rich Dad Poor Dad",
-    author: "Robert T. Kiyosaki",
-    genre: "Business",
-    year: "1997",
-    cover: "https://openlibrary.org",
-    status: "Available"
-  },
-  {
-    id: "7",
-    title: "The Psychology of Money",
-    author: "Morgan Housel",
-    genre: "Business",
-    year: "2020",
-    cover: "https://openlibrary.org",
-    status: "Available"
-  },
-  {
-    id: "8",
-    title: "The Alchemist",
-    author: "Paulo Coelho",
-    genre: "Fiction",
-    year: "1988",
-    cover: "https://openlibrary.org",
-    status: "Available"
-  }
-];
-
-const savedBooks = localStorage.getItem("books");
-if (savedBooks) {
-  const parsed = JSON.parse(savedBooks);
-  if (parsed.length > 0) books = parsed;
-}
-
-
-const makeFallbackCover = (title) => {
-  return `
-    <div class="fallback-cover">
-      <span class="fallback-brand">LIBRA</span>
-      <span class="fallback-text">Cover unavailable</span>
-      <small>${title}</small>
-    </div>
-  `;
-};
-
-const displayBooks = () => {
-  const displayDiv = document.getElementById("displayBooks");
-  displayDiv.innerHTML = "";
-
-  if (books.length === 0) {
-    displayDiv.innerHTML = "<p>No books in the library.</p>";
-  } else {
-    books.forEach((book) => {
-      let statusClass = "";
-      let toggleText = "";
-
-      if (book.status === "Available") {
-        statusClass = "status-available";
-        toggleText = "Mark borrowed";
-      } else {
-        statusClass = "status-borrowed";
-        toggleText = "Mark available";
-      }
-
-      let coverHTML = "";
-      if (book.cover) {
-        coverHTML = `
-          <img
-            src="${book.cover}"
-            alt="${book.title}"
-            onerror="this.parentElement.innerHTML = makeFallbackCover('${book.title}')"
-          />
-        `;
-      } else {
-        coverHTML = makeFallbackCover(book.title);
-      }
-
-      const bookCard = document.createElement("article");
-      bookCard.className = "book-card";
-      bookCard.innerHTML = `
-        <div class="book-cover">
-          ${coverHTML}
-        </div>
-        <div class="book-info">
-          <span class="book-genre">${book.genre}</span>
-          <h3 class="book-title">${book.title}</h3>
-          <p class="book-author">${book.author}</p>
-          <p class="book-year">Published ${book.year}</p>
-
-          <div class="book-footer">
-            <span class="status-badge ${statusClass}">${book.status}</span>
-            <div class="book-actions">
-              <button type="button" class="btn-status" onclick="changeStatus('${book.id}')">
-                ${toggleText}
-              </button>
-              <button type="button" class="btn-delete" onclick="deleteBook('${book.id}')">
-                Delete
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-      displayDiv.appendChild(bookCard);
-    });
-  }
-};
-
-const addBook = () => {
-  const title = bookTitleInput.value.trim();
-  const author = bookAuthorInput.value.trim();
-  const genre = bookGenreInput.value.trim();
-  const year = bookYearInput.value.trim();
-  const cover = bookCoverInput.value.trim();
-  const status = bookStatusInput.value.trim();
-
-  if (!title || !author || !genre || !year || !status) {
-    const errorMessage = document.getElementById("errorMessage");
-    errorMessage.innerHTML = "Please fill in all fields.";
-    setTimeout(() => {
-      errorMessage.innerHTML = "";
-    }, 3000);
-  } else {
-    const newBook = {
-      id: Date.now().toString(),
-      title,
-      author,
-      genre,
-      year,
-      cover,
-      status
-    };
-
-    books.push(newBook);
-    localStorage.setItem("books", JSON.stringify(books));
-
-    bookTitleInput.value = "";
-    bookAuthorInput.value = "";
-    bookYearInput.value = "";
-    bookCoverInput.value = "";
-    bookGenreInput.value = "Fiction";
-    bookStatusInput.value = "Available";
-
-    displayBooks();
-  }
-};
-
-const changeStatus = (id) => {
-  const targetBook = books.find((book) => String(book.id) === String(id));
-
-  if (targetBook) {
-    if (targetBook.status === "Available") {
-      targetBook.status = "Borrowed";
-    } else {
-      targetBook.status = "Available";
-    }
-
-    localStorage.setItem("books", JSON.stringify(books));
-    displayBooks();
-  }
-};
-
-const deleteBook = (id) => {
-  if (confirm("Are you sure you want to delete this book?")) {
-    books = books.filter((book) => String(book.id) !== String(id));
-    localStorage.setItem("books", JSON.stringify(books));
-    displayBooks();
-  }
-};
-
-document.getElementById("addBookButton").addEventListener("click", addBook);
-displayBooks();
-
-
-     </script>
-</body>
-
+    <script src="script.js"></script>
+  </body>
 </html>
-
-
-<!-- 
-
-
-
-DIGITAL LIBRARY MANAGEMENT SYSTEM
-Project Overview
-Build a digital library management application using HTML, CSS, and Vanilla JavaScript.
-The application should allow users to add books, view their collections, search for books, filter them by category or status, and manage their reading or borrowing status.
-1. Add Book Functionality
-Create a form with the following fields:
-Book Title
-Author
-Genre / Category
-Publication Date or Year
-Book Cover Image URL (optional)
-Reading or Availability Status
-Requirements:
-Validate all required fields.
-Generate a unique ID for every book.
-Store books in an array.
-Save the books array in localStorage.
-Clear the form after successfully adding a book.
-Update the displayed book collection immediately.
-2. Dynamic Book Display
-Display books dynamically as responsive cards.
-Each card should contain:
-Book cover image.
-Book title.
-Author's name.
-Publication date or year.
-Genre or category.
-Current status.
-If a cover image is not provided, display a default placeholder image.
-Also, display an appropriate empty-state message when there are no books in the library.
-3. Search Functionality
-Implement a live search feature that allows users to search for books by:
-Book title.
-Author's name.
-Search should work as the user types.
-4. Filtering Functionality
-Allow users to filter books by genre or status.
-Suggested filters:
-All Books
-Fiction
-Technology
-Available
-Borrowed
-The search and filtering features must work together.
-5. Update Book Status
-Users must be able to change a book's status.
-For example:
-Available to Borrowed.
-Borrowed to Available.
-Requirements:
-Update the book's status when the user clicks the appropriate button.
-Save the updated information in localStorage.
-Refresh the displayed information.
-6. Delete Book
-Users must be able to remove books from the library.
-Requirements:
-Display a confirmation prompt before deleting.
-Identify the selected book using its unique ID.
-Remove the book from the array.
-Update localStorage.
-Refresh the displayed book collection.
-Bonus Challenges
-Allow users to edit book details.
-Display library statistics such as Total Books, Available Books, and Borrowed Books.
-Add sorting options such as A–Z and publication date.
-
-
--->
