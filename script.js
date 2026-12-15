@@ -1,9 +1,9 @@
 const bookTitleInput = document.getElementById("bookTitle").value.trim();
-      const bookAuthorInput = document.getElementById("bookAuthor").value.trim();
-      const bookGenreInput = document.getElementById("bookGenre").value.trim();
-      const bookYearInput = document.getElementById("bookYear").value.trim();
-      const bookCoverInput = document.getElementById("bookCover").value.trim();
-      const bookStatusInput = document.getElementById("bookStatus").value.trim();
+const bookAuthorInput = document.getElementById("bookAuthor").value.trim();
+const bookGenreInput = document.getElementById("bookGenre").value.trim();
+const bookYearInput = document.getElementById("bookYear").value.trim();
+const bookCoverInput = document.getElementById("bookCover").value.trim();
+const bookStatusInput = document.getElementById("bookStatus").value.trim();
 
 const books = [
   {
@@ -13,7 +13,7 @@ const books = [
     genre: "Fiction",
     year: "1958",
     cover: "https://covers.openlibrary.org/b/isbn/9780385474542-L.jpg",
-    status: "Available"
+    status: "Available",
   },
   {
     id: "2",
@@ -22,7 +22,7 @@ const books = [
     genre: "Personal Development",
     year: "2018",
     cover: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
-    status: "Available"
+    status: "Available",
   },
   {
     id: "3",
@@ -31,7 +31,7 @@ const books = [
     genre: "Technology",
     year: "2008",
     cover: "https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg",
-    status: "Borrowed"
+    status: "Borrowed",
   },
   {
     id: "4",
@@ -40,7 +40,7 @@ const books = [
     genre: "Technology",
     year: "1999",
     cover: "https://covers.openlibrary.org/b/isbn/9780201616224-L.jpg",
-    status: "Available"
+    status: "Available",
   },
   {
     id: "5",
@@ -49,7 +49,7 @@ const books = [
     genre: "Personal Development",
     year: "2016",
     cover: "https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg",
-    status: "Borrowed"
+    status: "Borrowed",
   },
   {
     id: "6",
@@ -58,7 +58,7 @@ const books = [
     genre: "Business",
     year: "1997",
     cover: "https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg",
-    status: "Available"
+    status: "Available",
   },
   {
     id: "7",
@@ -67,7 +67,7 @@ const books = [
     genre: "Business",
     year: "2020",
     cover: "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
-    status: "Available"
+    status: "Available",
   },
   {
     id: "8",
@@ -76,8 +76,8 @@ const books = [
     genre: "Fiction",
     year: "1988",
     cover: "https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg",
-    status: "Available"
-  }
+    status: "Available",
+  },
 ];
 
 const savedBooks = localStorage.getItem("books");
@@ -85,7 +85,6 @@ if (savedBooks) {
   const parsed = JSON.parse(savedBooks);
   if (parsed.length > 0) books = parsed;
 }
-
 
 const makeFallbackCover = (title) => {
   return `
@@ -181,7 +180,7 @@ const addBook = () => {
       genre,
       year,
       cover,
-      status
+      status,
     };
 
     books.push(newBook);
