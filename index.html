@@ -1,51 +1,348 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#143d2b">
-  <meta name="description" content="Your personal Libra digital library dashboard.">
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
-  <title>Overview — Libra Digital Library</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/books.css">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="src/pages.css">
-  <link rel="stylesheet" href="src/navigation.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-  <link rel="stylesheet" href="src/motion.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
 </head>
+<link rel="stylesheet" href="style.css">
 <body>
-<header class="site-header">
-  <nav class="site-nav" aria-label="Main navigation">
-    <a class="brand" href="index.html"><span class="brand-mark">L</span><span class="brand-copy">libra<small>PERSONAL LIBRARY</small></span></a>
-    <div class="site-links">
-      <a class="nav-link" data-page="overview" href="index.html">Overview</a>
-      <a class="nav-link" data-page="collection" href="library.html">My collection</a>
-      <a class="nav-link" data-page="add" href="add-book.html">＋ Add a book</a>
-      <a class="nav-link" data-page="settings" href="settings.html">Settings</a>
+    <h1>Library Management System</h1>
+
+    <div>
+        <p id="errorMessage" style="color: red; display: none;"></p>
+        <h3>add book</h3>
+        <label for="bookTitle">Book Title:</label>
+        <input type="text" id="bookTitle" required>
+        <label for="bookAuthor">Author:</label>
+        <input type="text" id="bookAuthor" required>
+        <label for="bookGenre">Genre:</label>
+        <select id="bookGenre">
+            <option value="Fiction">Fiction</option>
+            <option value="Technology">Technology</option>
+            <option value="Science">Science</option>
+            <option value="History">History</option>
+            <option value="Biography">Biography</option>
+            <option value="Mystery">Mystery</option>
+            <option value="Fantasy">Fantasy</option>
+        </select>
+        <label for="bookYear">Publication Year:</label>
+        <input type="number" id="bookYear" required>
+        <label for="bookCover">Book Cover Image URL (optional):</label>
+        <input type="text" id="bookCover">
+        <label for="bookStatus">Status:</label>
+        <select id="bookStatus">
+            <option value="Available">Available</option>
+            <option value="Borrowed">Borrowed</option>
+        </select>
+        <button id="addBookButton" onclick="addBook()">Add Book</button>
     </div>
-    <button class="theme-button" id="theme-toggle" type="button" onclick="changeTheme()" aria-label="Toggle light or dark theme">☾ Dark mode</button>
-  </nav>
-</header>
-<main class="library page-main">
-  <header class="animate__animated animate__fadeIn topbar page-topbar"><div><span class="eyebrow">YOUR PERSONAL WORKSPACE</span><h1>Your library<span>.</span></h1><p>A clear view of your books and library activity.</p></div><a class="topbar-action" href="add-book.html"><span>＋</span> Add a book</a></header>
-  <section class="stats" aria-label="Library statistics">
-    <article class="stat-card" data-aos="fade-up" data-aos-delay="0"><div class="stat-topline"><span class="stat-icon">▤</span><span class="stat-label">TOTAL BOOKS</span></div><strong id="total-books">0</strong><small>Books in your collection</small></article>
-    <article class="stat-card stat-available" data-aos="fade-up" data-aos-delay="50"><div class="stat-topline"><span class="stat-icon">✓</span><span class="stat-label">AVAILABLE</span></div><strong id="available-books">0</strong><small>Ready to read or borrow</small></article>
-    <article class="stat-card stat-borrowed" data-aos="fade-up" data-aos-delay="100"><div class="stat-topline"><span class="stat-icon">↗</span><span class="stat-label">BORROWED</span></div><strong id="borrowed-books">0</strong><small>Currently checked out</small></article>
-  </section>
-  <section class="panel page-panel" data-aos="fade-up" data-aos-delay="100"><div class="section-heading"><div><span class="eyebrow">YOUR READING SPACE</span><h2>Recently added</h2><p class="panel-intro">A quick look at the latest books in your collection.</p></div><a class="text-link" href="library.html">View all books →</a></div><div id="recent-books" class="book-grid" data-aos="fade-up" data-aos-delay="150"></div></section>
-  <footer class="footer">LIBRA · A HOME FOR YOUR BOOK COLLECTION</footer>
-</main>
-<script src="src/storage.js"></script>
-<script src="src/app.js"></script>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-  AOS.init({ duration: 600, once: true, offset: 40 });
-</script>
+
+    <div id="displayBooks"></div>
+    <!-- <script src="script.js"></script> -->
+     <script>
+       const bookTitleInput = document.getElementById("bookTitle");
+const bookAuthorInput = document.getElementById("bookAuthor");
+const bookGenreInput = document.getElementById("bookGenre");
+const bookYearInput = document.getElementById("bookYear");
+const bookCoverInput = document.getElementById("bookCover");
+const bookStatusInput = document.getElementById("bookStatus");
+
+let books = [
+  {
+    id: "1",
+    title: "Things Fall Apart",
+    author: "Chinua Achebe",
+    genre: "Fiction",
+    year: "1958",
+    cover: "https://openlibrary.org",
+    status: "Available"
+  },
+  {
+    id: "2",
+    title: "Atomic Habits",
+    author: "James Clear",
+    genre: "Personal Development",
+    year: "2018",
+    cover: "https://openlibrary.org",
+    status: "Available"
+  },
+  {
+    id: "3",
+    title: "Clean Code",
+    author: "Robert C. Martin",
+    genre: "Technology",
+    year: "2008",
+    cover: "https://openlibrary.org",
+    status: "Borrowed"
+  },
+  {
+    id: "4",
+    title: "The Pragmatic Programmer",
+    author: "David Thomas and Andrew Hunt",
+    genre: "Technology",
+    year: "1999",
+    cover: "https://openlibrary.org",
+    status: "Available"
+  },
+  {
+    id: "5",
+    title: "Deep Work",
+    author: "Cal Newport",
+    genre: "Personal Development",
+    year: "2016",
+    cover: "https://openlibrary.org",
+    status: "Borrowed"
+  },
+  {
+    id: "6",
+    title: "Rich Dad Poor Dad",
+    author: "Robert T. Kiyosaki",
+    genre: "Business",
+    year: "1997",
+    cover: "https://openlibrary.org",
+    status: "Available"
+  },
+  {
+    id: "7",
+    title: "The Psychology of Money",
+    author: "Morgan Housel",
+    genre: "Business",
+    year: "2020",
+    cover: "https://openlibrary.org",
+    status: "Available"
+  },
+  {
+    id: "8",
+    title: "The Alchemist",
+    author: "Paulo Coelho",
+    genre: "Fiction",
+    year: "1988",
+    cover: "https://openlibrary.org",
+    status: "Available"
+  }
+];
+
+const savedBooks = localStorage.getItem("books");
+if (savedBooks) {
+  const parsed = JSON.parse(savedBooks);
+  if (parsed.length > 0) books = parsed;
+}
+
+
+const makeFallbackCover = (title) => {
+  return `
+    <div class="fallback-cover">
+      <span class="fallback-brand">LIBRA</span>
+      <span class="fallback-text">Cover unavailable</span>
+      <small>${title}</small>
+    </div>
+  `;
+};
+
+const displayBooks = () => {
+  const displayDiv = document.getElementById("displayBooks");
+  displayDiv.innerHTML = "";
+
+  if (books.length === 0) {
+    displayDiv.innerHTML = "<p>No books in the library.</p>";
+  } else {
+    books.forEach((book) => {
+      let statusClass = "";
+      let toggleText = "";
+
+      if (book.status === "Available") {
+        statusClass = "status-available";
+        toggleText = "Mark borrowed";
+      } else {
+        statusClass = "status-borrowed";
+        toggleText = "Mark available";
+      }
+
+      let coverHTML = "";
+      if (book.cover) {
+        coverHTML = `
+          <img
+            src="${book.cover}"
+            alt="${book.title}"
+            onerror="this.parentElement.innerHTML = makeFallbackCover('${book.title}')"
+          />
+        `;
+      } else {
+        coverHTML = makeFallbackCover(book.title);
+      }
+
+      const bookCard = document.createElement("article");
+      bookCard.className = "book-card";
+      bookCard.innerHTML = `
+        <div class="book-cover">
+          ${coverHTML}
+        </div>
+        <div class="book-info">
+          <span class="book-genre">${book.genre}</span>
+          <h3 class="book-title">${book.title}</h3>
+          <p class="book-author">${book.author}</p>
+          <p class="book-year">Published ${book.year}</p>
+
+          <div class="book-footer">
+            <span class="status-badge ${statusClass}">${book.status}</span>
+            <div class="book-actions">
+              <button type="button" class="btn-status" onclick="changeStatus('${book.id}')">
+                ${toggleText}
+              </button>
+              <button type="button" class="btn-delete" onclick="deleteBook('${book.id}')">
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      displayDiv.appendChild(bookCard);
+    });
+  }
+};
+
+const addBook = () => {
+  const title = bookTitleInput.value.trim();
+  const author = bookAuthorInput.value.trim();
+  const genre = bookGenreInput.value.trim();
+  const year = bookYearInput.value.trim();
+  const cover = bookCoverInput.value.trim();
+  const status = bookStatusInput.value.trim();
+
+  if (!title || !author || !genre || !year || !status) {
+    const errorMessage = document.getElementById("errorMessage");
+    errorMessage.innerHTML = "Please fill in all fields.";
+    setTimeout(() => {
+      errorMessage.innerHTML = "";
+    }, 3000);
+  } else {
+    const newBook = {
+      id: Date.now().toString(),
+      title,
+      author,
+      genre,
+      year,
+      cover,
+      status
+    };
+
+    books.push(newBook);
+    localStorage.setItem("books", JSON.stringify(books));
+
+    bookTitleInput.value = "";
+    bookAuthorInput.value = "";
+    bookYearInput.value = "";
+    bookCoverInput.value = "";
+    bookGenreInput.value = "Fiction";
+    bookStatusInput.value = "Available";
+
+    displayBooks();
+  }
+};
+
+const changeStatus = (id) => {
+  const targetBook = books.find((book) => String(book.id) === String(id));
+
+  if (targetBook) {
+    if (targetBook.status === "Available") {
+      targetBook.status = "Borrowed";
+    } else {
+      targetBook.status = "Available";
+    }
+
+    localStorage.setItem("books", JSON.stringify(books));
+    displayBooks();
+  }
+};
+
+const deleteBook = (id) => {
+  if (confirm("Are you sure you want to delete this book?")) {
+    books = books.filter((book) => String(book.id) !== String(id));
+    localStorage.setItem("books", JSON.stringify(books));
+    displayBooks();
+  }
+};
+
+document.getElementById("addBookButton").addEventListener("click", addBook);
+displayBooks();
+
+
+     </script>
 </body>
+
 </html>
+
+
+<!-- 
+
+
+
+DIGITAL LIBRARY MANAGEMENT SYSTEM
+Project Overview
+Build a digital library management application using HTML, CSS, and Vanilla JavaScript.
+The application should allow users to add books, view their collections, search for books, filter them by category or status, and manage their reading or borrowing status.
+1. Add Book Functionality
+Create a form with the following fields:
+Book Title
+Author
+Genre / Category
+Publication Date or Year
+Book Cover Image URL (optional)
+Reading or Availability Status
+Requirements:
+Validate all required fields.
+Generate a unique ID for every book.
+Store books in an array.
+Save the books array in localStorage.
+Clear the form after successfully adding a book.
+Update the displayed book collection immediately.
+2. Dynamic Book Display
+Display books dynamically as responsive cards.
+Each card should contain:
+Book cover image.
+Book title.
+Author's name.
+Publication date or year.
+Genre or category.
+Current status.
+If a cover image is not provided, display a default placeholder image.
+Also, display an appropriate empty-state message when there are no books in the library.
+3. Search Functionality
+Implement a live search feature that allows users to search for books by:
+Book title.
+Author's name.
+Search should work as the user types.
+4. Filtering Functionality
+Allow users to filter books by genre or status.
+Suggested filters:
+All Books
+Fiction
+Technology
+Available
+Borrowed
+The search and filtering features must work together.
+5. Update Book Status
+Users must be able to change a book's status.
+For example:
+Available to Borrowed.
+Borrowed to Available.
+Requirements:
+Update the book's status when the user clicks the appropriate button.
+Save the updated information in localStorage.
+Refresh the displayed information.
+6. Delete Book
+Users must be able to remove books from the library.
+Requirements:
+Display a confirmation prompt before deleting.
+Identify the selected book using its unique ID.
+Remove the book from the array.
+Update localStorage.
+Refresh the displayed book collection.
+Bonus Challenges
+Allow users to edit book details.
+Display library statistics such as Total Books, Available Books, and Borrowed Books.
+Add sorting options such as A–Z and publication date.
+
+
+-->
