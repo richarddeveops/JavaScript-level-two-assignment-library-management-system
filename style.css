@@ -193,6 +193,7 @@ summary:focus-visible,
 
 #page-lobby:checked ~ .app-shell .lobby-view,
 #page-shelves:checked ~ .app-shell .shelves-view,
+#page-shelves:checked ~ .app-shell .catalog-view,
 #page-catalog:checked ~ .app-shell .catalog-view {
   display: block;
   animation: pageEnter 420ms ease both;
