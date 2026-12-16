@@ -8,6 +8,43 @@
       content="Browse, search, and manage your personal book collection."
     />
     <title>Libra — Digital Library</title>
+    <script>
+      (() => {
+        const backgrounds = [
+          "asset/img/library-1.jpg",
+          "asset/img/library-2.jpg",
+          "asset/img/library-3.jpg",
+          "asset/img/library-4.jpg",
+          "asset/img/library-5.jpg"
+        ];
+        const lastBackground = sessionStorage.getItem("lastLibraryBg");
+        const choices = backgrounds.filter((background) => background !== lastBackground);
+        const selectedBackground = choices[Math.floor(Math.random() * choices.length)];
+
+        document.documentElement.style.setProperty(
+          "--bg-image",
+          `url("${selectedBackground}")`
+        );
+        sessionStorage.setItem("lastLibraryBg", selectedBackground);
+      })();
+    </script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <script>
+      tailwind = {
+        config: {
+          corePlugins: { preflight: false },
+          prefix: "tw-"
+        }
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -18,7 +55,7 @@
       </nav>
 
       <main class="app-shell shelves-view">
-        <header class="page-header">
+        <header class="page-header animate__animated animate__fadeInDown">
           <p class="eyebrow">YOUR PERSONAL READING SPACE</p>
           <h1>Digital <span>Library</span></h1>
           <p class="page-description">
@@ -27,15 +64,15 @@
         </header>
 
         <section class="stats-bar" aria-label="Library statistics">
-          <div class="stat-card">
+          <div class="stat-card animate__animated animate__fadeInUp">
             <span class="stat-label">Total books</span>
             <strong id="totalBooks">0</strong>
           </div>
-          <div class="stat-card">
+          <div class="stat-card animate__animated animate__fadeInUp">
             <span class="stat-label">Available</span>
             <strong id="availableBooks">0</strong>
           </div>
-          <div class="stat-card">
+          <div class="stat-card animate__animated animate__fadeInUp">
             <span class="stat-label">Borrowed</span>
             <strong id="borrowedBooks">0</strong>
           </div>
