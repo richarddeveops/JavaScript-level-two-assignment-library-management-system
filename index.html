@@ -11,25 +11,19 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="aurora-lights" aria-hidden="true">
-      <span class="aurora-orb aurora-gold"></span>
-      <span class="aurora-orb aurora-emerald"></span>
-      <span class="aurora-orb aurora-plum"></span>
-    </div>
+    <div class="library-ui">
+      <input class="page-radio" type="radio" name="library-page" id="page-lobby" />
+      <input class="page-radio" type="radio" name="library-page" id="page-shelves" checked />
+      <input class="page-radio" type="radio" name="library-page" id="page-catalog" />
 
-    <div class="library-app">
-      <input class="view-toggle" type="radio" name="library-view" id="view-overview" />
-      <input class="view-toggle" type="radio" name="library-view" id="view-shelves" checked />
-      <input class="view-toggle" type="radio" name="library-view" id="view-add" />
-
-      <nav class="view-nav" aria-label="Library views">
-        <label for="view-overview">Overview</label>
-        <label for="view-shelves">Shelves</label>
-        <label for="view-add">Add Book</label>
+      <nav class="view-nav" aria-label="Library pages">
+        <label for="page-lobby">Reading Room</label>
+        <label for="page-shelves">Shelves</label>
+        <label for="page-catalog">Catalog Desk</label>
       </nav>
 
       <main class="app-shell">
-        <section class="page-view overview-view">
+        <section class="page-view lobby-view">
           <header class="page-header">
             <p class="eyebrow">YOUR PERSONAL READING SPACE</p>
             <h1>Digital <span>Library</span></h1>
@@ -54,13 +48,18 @@
           </section>
 
           <section class="welcome-card">
-            <p class="section-kicker">A QUIETER KIND OF COLLECTION</p>
-            <h2>Every good story deserves a place on the shelf.</h2>
+            <p class="section-kicker">A ROOM FOR STORIES</p>
+            <h2>Find your next chapter among the shelves.</h2>
             <p>
-              Browse your library, keep track of borrowed books, and make space
-              for the next book you want to remember.
+              Revisit the books you love, keep track of what is borrowed, and
+              add the titles you want to remember.
             </p>
-            <label class="welcome-button" for="view-shelves">Explore your shelves</label>
+            <div class="welcome-actions">
+              <label class="welcome-button" for="page-shelves">Browse shelves</label>
+              <label class="welcome-button welcome-button-secondary" for="page-catalog">
+                Add a book
+              </label>
+            </div>
           </section>
         </section>
 
@@ -115,7 +114,7 @@
           </div>
         </section>
 
-        <section class="page-view add-view">
+        <section class="page-view catalog-view">
           <div class="library-layout">
             <section class="panel book-form-panel" aria-labelledby="formHeading">
               <details open>
