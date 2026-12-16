@@ -178,9 +178,13 @@ const addBook = () => {
 
   if (!title || !author || !genre || !year || !status) {
     const errorMessage = document.getElementById("errorMessage");
+    errorMessage.classList.add("animate__tada");
+    errorMessage.style.display = "block";
     errorMessage.innerHTML = "Please fill in all fields.";
     setTimeout(() => {
       errorMessage.innerHTML = "";
+      errorMessage.style.display = "none";
+      errorMessage.classList.remove("animate__tada");
     }, 3000);
   } else {
     if (editingBookId) {
