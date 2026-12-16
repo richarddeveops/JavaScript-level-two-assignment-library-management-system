@@ -3,39 +3,110 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Libra — Library Management System</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <link rel="stylesheet" href="style.css" />
   <body>
     <h1>Library Management System</h1>
 
     <div>
-      <p id="errorMessage" style="color: red; display: none"></p>
-      <h3>add book</h3>
-      <label for="bookTitle">Book Title:</label>
-      <input type="text" id="bookTitle" required />
-      <label for="bookAuthor">Author:</label>
-      <input type="text" id="bookAuthor" required />
-      <label for="bookGenre">Genre:</label>
-      <select id="bookGenre">
+      <p id="errorMessage" style="color: red"></p>
+      <h3>Add Book</h3>
+
+      <div>
+        <label for="bookTitle">Book Title:</label>
+        <input type="text" id="bookTitle" required />
+      </div>
+
+      <div>
+        <label for="bookAuthor">Author:</label>
+        <input type="text" id="bookAuthor" required />
+      </div>
+
+      <div>
+        <label for="bookGenre">Genre:</label>
+        <select id="bookGenre">
+          <option value="Fiction">Fiction</option>
+          <option value="Personal Development">Personal Development</option>
+          <option value="Technology">Technology</option>
+          <option value="Business">Business</option>
+          <option value="Science">Science</option>
+          <option value="History">History</option>
+          <option value="Biography">Biography</option>
+          <option value="Mystery">Mystery</option>
+          <option value="Fantasy">Fantasy</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="bookYear">Publication Year:</label>
+        <input type="number" id="bookYear" required />
+      </div>
+
+      <div>
+        <label for="bookCover">Book Cover Image URL (optional):</label>
+        <input type="text" id="bookCover" />
+      </div>
+
+      <div>
+        <label for="bookStatus">Status:</label>
+        <select id="bookStatus">
+          <option value="Available">Available</option>
+          <option value="Borrowed">Borrowed</option>
+        </select>
+      </div>
+      <button id="addBookButton" type="button" onclick="addBook()">
+        Add Book
+      </button>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-label">Total Books</span>
+        <strong id="totalBooks">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Available</span>
+        <strong id="availableBooks">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Borrowed</span>
+        <strong id="borrowedBooks">0</strong>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search by title or author..."
+        oninput="displayBooks()"
+      />
+
+      <select id="genreFilter" onchange="displayBooks()">
+        <option value="All">All Genres</option>
         <option value="Fiction">Fiction</option>
+        <option value="Personal Development">Personal Development</option>
         <option value="Technology">Technology</option>
+        <option value="Business">Business</option>
         <option value="Science">Science</option>
         <option value="History">History</option>
         <option value="Biography">Biography</option>
         <option value="Mystery">Mystery</option>
         <option value="Fantasy">Fantasy</option>
       </select>
-      <label for="bookYear">Publication Year:</label>
-      <input type="number" id="bookYear" required />
-      <label for="bookCover">Book Cover Image URL (optional):</label>
-      <input type="text" id="bookCover" />
-      <label for="bookStatus">Status:</label>
-      <select id="bookStatus">
+
+      <select id="statusFilter" onchange="displayBooks()">
+        <option value="All">All Statuses</option>
         <option value="Available">Available</option>
         <option value="Borrowed">Borrowed</option>
       </select>
-      <button id="addBookButton" onclick="addBook()">Add Book</button>
+
+      <select id="sortSelect" onchange="displayBooks()">
+        <option value="recent">Recently added</option>
+        <option value="az">A–Z</option>
+        <option value="year">Year</option>
+      </select>
     </div>
 
     <div id="displayBooks"></div>
