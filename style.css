@@ -25,7 +25,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: "DM Sans", sans-serif;
   background-color: var(--obsidian);
   background-image: var(--bg-image, url("asset/img/library-1.jpg"));
@@ -165,6 +165,7 @@ summary:focus-visible,
   position: relative;
   z-index: 2;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 .view-nav {
@@ -1097,6 +1098,7 @@ a.collection-note:hover {
   }
 
   .animate__animated,
+  .stats-bar,
   .app-shell,
   .book-card {
     animation: none !important;
@@ -1107,5 +1109,101 @@ a.collection-note:hover {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes swipeReadingRoom {
+    from {
+      opacity: 0;
+      transform: translateX(-56px) perspective(1200px) rotateY(6deg) scale(0.985);
+      filter: blur(4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0) perspective(1200px) rotateY(0deg) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes swipeCatalogDesk {
+    from {
+      opacity: 0;
+      transform: translateX(64px) translateY(22px) rotate(0.8deg) scale(0.97);
+      clip-path: inset(0 0 0 18%);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes glideReadingRoom {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .app-shell.shelves-view {
+    transform-origin: left center;
+    animation: swipeReadingRoom 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .app-shell.catalog-view {
+    transform-origin: right center;
+    animation: swipeCatalogDesk 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .shelves-view .stats-bar,
+  .shelves-view .book-card {
+    animation-name: glideReadingRoom;
+    animation-duration: 380ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: backwards;
+  }
+
+  .shelves-view .stats-bar {
+    animation-delay: 280ms;
+  }
+
+  .shelves-view .book-card:nth-child(1) {
+    animation-delay: 340ms;
+  }
+
+  .shelves-view .book-card:nth-child(2) {
+    animation-delay: 390ms;
+  }
+
+  .shelves-view .book-card:nth-child(3) {
+    animation-delay: 440ms;
+  }
+
+  .shelves-view .book-card:nth-child(4) {
+    animation-delay: 490ms;
+  }
+
+  .shelves-view .book-card:nth-child(5) {
+    animation-delay: 540ms;
+  }
+
+  .shelves-view .book-card:nth-child(6) {
+    animation-delay: 590ms;
+  }
+
+  .shelves-view .book-card:nth-child(7) {
+    animation-delay: 640ms;
+  }
+
+  .shelves-view .book-card:nth-child(8) {
+    animation-delay: 690ms;
   }
 }
