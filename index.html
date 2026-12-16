@@ -37,70 +37,74 @@
 
       <div class="library-layout">
         <section class="panel book-form-panel" aria-labelledby="formHeading">
-          <p class="section-kicker">LIBRARY CATALOG</p>
-          <h2 id="formHeading">Add a book</h2>
-          <p class="panel-description">
-            Add the details below to grow your collection.
-          </p>
+          <details open>
+            <summary>
+              <p class="section-kicker">LIBRARY CATALOG</p>
+              <h2 id="formHeading">Add a book</h2>
+            </summary>
+            <p class="panel-description">
+              Add the details below to grow your collection.
+            </p>
 
-          <p id="errorMessage" class="error-message" role="alert"></p>
+            <p id="errorMessage" class="error-message" role="alert"></p>
 
-          <div class="form-field">
-            <label for="bookTitle">Book title</label>
-            <input type="text" id="bookTitle" placeholder="e.g. Things Fall Apart" required />
-          </div>
+            <div class="form-field">
+              <label for="bookTitle">Book title</label>
+              <input type="text" id="bookTitle" placeholder="e.g. Things Fall Apart" required />
+            </div>
 
-          <div class="form-field">
-            <label for="bookAuthor">Author</label>
-            <input type="text" id="bookAuthor" placeholder="e.g. Chinua Achebe" required />
-          </div>
+            <div class="form-field">
+              <label for="bookAuthor">Author</label>
+              <input type="text" id="bookAuthor" placeholder="e.g. Chinua Achebe" required />
+            </div>
 
-          <div class="form-field">
-            <label for="bookGenre">Genre / category</label>
-            <select id="bookGenre">
-              <option value="Fiction">Fiction</option>
-              <option value="Personal Development">Personal Development</option>
-              <option value="Technology">Technology</option>
-              <option value="Business">Business</option>
-              <option value="Science">Science</option>
-              <option value="History">History</option>
-              <option value="Biography">Biography</option>
-              <option value="Mystery">Mystery</option>
-              <option value="Fantasy">Fantasy</option>
-            </select>
-          </div>
+            <div class="form-field">
+              <label for="bookGenre">Genre / category</label>
+              <select id="bookGenre">
+                <option value="Fiction">Fiction</option>
+                <option value="Personal Development">Personal Development</option>
+                <option value="Technology">Technology</option>
+                <option value="Business">Business</option>
+                <option value="Science">Science</option>
+                <option value="History">History</option>
+                <option value="Biography">Biography</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Fantasy">Fantasy</option>
+              </select>
+            </div>
 
-          <div class="form-field">
-            <label for="bookYear">Publication year</label>
-            <input
-              type="number"
-              id="bookYear"
-              placeholder="e.g. 2020"
-              min="1"
-              required
-            />
-          </div>
+            <div class="form-field">
+              <label for="bookYear">Publication year</label>
+              <input
+                type="number"
+                id="bookYear"
+                placeholder="e.g. 2020"
+                min="1"
+                required
+              />
+            </div>
 
-          <div class="form-field">
-            <label for="bookCover">Cover image URL <span>(optional)</span></label>
-            <input
-              type="url"
-              id="bookCover"
-              placeholder="https://example.com/book-cover.jpg"
-            />
-          </div>
+            <div class="form-field">
+              <label for="bookCover">Cover image URL <span>(optional)</span></label>
+              <input
+                type="url"
+                id="bookCover"
+                placeholder="https://example.com/book-cover.jpg"
+              />
+            </div>
 
-          <div class="form-field">
-            <label for="bookStatus">Reading / availability status</label>
-            <select id="bookStatus">
-              <option value="Available">Available</option>
-              <option value="Borrowed">Borrowed</option>
-            </select>
-          </div>
+            <div class="form-field">
+              <label for="bookStatus">Reading / availability status</label>
+              <select id="bookStatus">
+                <option value="Available">Available</option>
+                <option value="Borrowed">Borrowed</option>
+              </select>
+            </div>
 
-          <button id="addBookButton" class="primary-button" type="button" onclick="addBook()">
-            Add book
-          </button>
+            <button id="addBookButton" class="primary-button" type="button" onclick="addBook()">
+              Add book
+            </button>
+          </details>
         </section>
 
         <section class="panel collection-panel" aria-labelledby="collectionHeading">
