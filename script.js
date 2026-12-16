@@ -73,6 +73,10 @@ const updateStatistics = () => {
 
 const displayBooks = () => {
   const displayDiv = document.getElementById("displayBooks");
+  if (!displayDiv) {
+    return;
+  }
+
   displayDiv.innerHTML = "";
 
   const searchText = searchInput.value.toLowerCase().trim();
@@ -244,7 +248,11 @@ const addBook = () => {
 
     localStorage.setItem("books", JSON.stringify(books));
     resetForm();
-    displayBooks();
+    if (document.getElementById("displayBooks")) {
+      displayBooks();
+    } else {
+      window.location.href = "index.html";
+    }
   }
 };
 
@@ -252,6 +260,11 @@ const editBook = (id) => {
   const targetBook = books.find((book) => String(book.id) === String(id));
 
   if (targetBook) {
+    if (!bookTitleInput) {
+      window.location.href = `add-book.html?edit=${encodeURIComponent(targetBook.id)}`;
+      return;
+    }
+
     bookTitleInput.value = targetBook.title;
     bookAuthorInput.value = targetBook.author;
     bookGenreInput.value = targetBook.genre;
@@ -286,5 +299,12 @@ const deleteBook = (id) => {
     displayBooks();
   }
 };
+
+if (bookTitleInput) {
+  const editId = new URLSearchParams(window.location.search).get("edit");
+  if (editId) {
+    editBook(editId);
+  }
+}
 
 displayBooks();
