@@ -25,14 +25,34 @@ let books = [
 ];
 
 const savedBooks = localStorage.getItem("books");
-if (savedBooks) {
-  const parsed = JSON.parse(savedBooks);
-  if (parsed.length > 0) {
-    books = parsed;
-  }
+if (savedBooks !== null) {
+  books = JSON.parse(savedBooks);
 } else {
   localStorage.setItem("books", JSON.stringify(books));
 }
+
+const makeUniqueId = () => {
+  let newId = Date.now();
+  let idIsUnique = false;
+
+  for (let attempt = 0; attempt <= books.length; attempt++) {
+    idIsUnique = true;
+
+    for (let i = 0; i < books.length; i++) {
+      if (String(books[i].id) === String(newId)) {
+        newId++;
+        idIsUnique = false;
+        break;
+      }
+    }
+
+    if (idIsUnique) {
+      return newId.toString();
+    }
+  }
+
+  return newId.toString();
+};
 
 const updateStatistics = () => {
   let availableCount = 0;
@@ -49,16 +69,6 @@ const updateStatistics = () => {
   document.getElementById("totalBooks").textContent = books.length;
   document.getElementById("availableBooks").textContent = availableCount;
   document.getElementById("borrowedBooks").textContent = borrowedCount;
-};
-
-const makeFallbackCover = (title) => {
-  return `
-    <div class="fallback-cover">
-      <span class="fallback-brand">LIBRA</span>
-      <span class="fallback-text">Cover unavailable</span>
-      <small>${title}</small>
-    </div>
-  `;
 };
 
 const displayBooks = () => {
@@ -93,9 +103,19 @@ const displayBooks = () => {
   }
 
   if (books.length === 0) {
-    displayDiv.innerHTML = "<p>No books in the library.</p>";
+    displayDiv.innerHTML = `
+      <div class="empty-state">
+        <strong>Your library is empty</strong>
+        <span>Add a book to see it here.</span>
+      </div>
+    `;
   } else if (filteredBooks.length === 0) {
-    displayDiv.innerHTML = "<p>No matching books found.</p>";
+    displayDiv.innerHTML = `
+      <div class="empty-state">
+        <strong>No matching books</strong>
+        <span>Try changing your search or filters.</span>
+      </div>
+    `;
   } else {
     filteredBooks.forEach((book) => {
       let statusClass = "";
@@ -115,11 +135,9 @@ const displayBooks = () => {
           <img
             src="${book.cover}"
             alt="${book.title}"
-            onerror="this.parentElement.innerHTML = makeFallbackCover('${book.title}')"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
         `;
-      } else {
-        coverHTML = makeFallbackCover(book.title);
       }
 
       const bookCard = document.createElement("article");
@@ -127,6 +145,11 @@ const displayBooks = () => {
       bookCard.innerHTML = `
         <div class="book-cover">
           ${coverHTML}
+          <div class="fallback-cover" style="display: ${book.cover ? "none" : "flex"};">
+            <span class="fallback-brand">LIBRA</span>
+            <span class="fallback-text">Cover unavailable</span>
+            <small>${book.title}</small>
+          </div>
         </div>
         <div class="book-info">
           <span class="book-genre">${book.genre}</span>
@@ -176,15 +199,22 @@ const addBook = () => {
   const cover = bookCoverInput.value.trim();
   const status = bookStatusInput.value.trim();
 
-  if (!title || !author || !genre || !year || !status) {
+  if (
+    !title ||
+    !author ||
+    !genre ||
+    !year ||
+    Number(year) < 1 ||
+    Number(year) % 1 !== 0 ||
+    !status
+  ) {
     const errorMessage = document.getElementById("errorMessage");
-    errorMessage.classList.add("animate__tada");
     errorMessage.style.display = "block";
-    errorMessage.innerHTML = "Please fill in all fields.";
+    errorMessage.innerHTML =
+      "Please complete all required fields and enter a valid publication year.";
     setTimeout(() => {
       errorMessage.innerHTML = "";
       errorMessage.style.display = "none";
-      errorMessage.classList.remove("animate__tada");
     }, 3000);
   } else {
     if (editingBookId) {
@@ -201,7 +231,7 @@ const addBook = () => {
       }
     } else {
       const newBook = {
-        id: Date.now().toString(),
+        id: makeUniqueId(),
         title,
         author,
         genre,
