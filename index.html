@@ -11,150 +11,186 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main class="app-shell">
-      <header class="page-header">
-        <p class="eyebrow">YOUR PERSONAL READING SPACE</p>
-        <h1>Digital <span>Library</span></h1>
-        <p class="page-description">
-          Keep your collection organized and make room for your next great read.
-        </p>
-      </header>
+    <div class="aurora-lights" aria-hidden="true">
+      <span class="aurora-orb aurora-gold"></span>
+      <span class="aurora-orb aurora-emerald"></span>
+      <span class="aurora-orb aurora-plum"></span>
+    </div>
 
-      <section class="stats-bar" aria-label="Library statistics">
-        <div class="stat-card">
-          <span class="stat-label">Total books</span>
-          <strong id="totalBooks">0</strong>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">Available</span>
-          <strong id="availableBooks">0</strong>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">Borrowed</span>
-          <strong id="borrowedBooks">0</strong>
-        </div>
-      </section>
+    <div class="library-app">
+      <input class="view-toggle" type="radio" name="library-view" id="view-overview" />
+      <input class="view-toggle" type="radio" name="library-view" id="view-shelves" checked />
+      <input class="view-toggle" type="radio" name="library-view" id="view-add" />
 
-      <div class="library-layout">
-        <section class="panel book-form-panel" aria-labelledby="formHeading">
-          <details open>
-            <summary>
-              <p class="section-kicker">LIBRARY CATALOG</p>
-              <h2 id="formHeading">Add a book</h2>
-            </summary>
-            <p class="panel-description">
-              Add the details below to grow your collection.
+      <nav class="view-nav" aria-label="Library views">
+        <label for="view-overview">Overview</label>
+        <label for="view-shelves">Shelves</label>
+        <label for="view-add">Add Book</label>
+      </nav>
+
+      <main class="app-shell">
+        <section class="page-view overview-view">
+          <header class="page-header">
+            <p class="eyebrow">YOUR PERSONAL READING SPACE</p>
+            <h1>Digital <span>Library</span></h1>
+            <p class="page-description">
+              Keep your collection organized and make room for your next great read.
             </p>
+          </header>
 
-            <p id="errorMessage" class="error-message" role="alert"></p>
-
-            <div class="form-field">
-              <label for="bookTitle">Book title</label>
-              <input type="text" id="bookTitle" placeholder="e.g. Things Fall Apart" required />
+          <section class="stats-bar" aria-label="Library statistics">
+            <div class="stat-card">
+              <span class="stat-label">Total books</span>
+              <strong id="totalBooks">0</strong>
             </div>
-
-            <div class="form-field">
-              <label for="bookAuthor">Author</label>
-              <input type="text" id="bookAuthor" placeholder="e.g. Chinua Achebe" required />
+            <div class="stat-card">
+              <span class="stat-label">Available</span>
+              <strong id="availableBooks">0</strong>
             </div>
-
-            <div class="form-field">
-              <label for="bookGenre">Genre / category</label>
-              <select id="bookGenre">
-                <option value="Fiction">Fiction</option>
-                <option value="Personal Development">Personal Development</option>
-                <option value="Technology">Technology</option>
-                <option value="Business">Business</option>
-                <option value="Science">Science</option>
-                <option value="History">History</option>
-                <option value="Biography">Biography</option>
-                <option value="Mystery">Mystery</option>
-                <option value="Fantasy">Fantasy</option>
-              </select>
+            <div class="stat-card">
+              <span class="stat-label">Borrowed</span>
+              <strong id="borrowedBooks">0</strong>
             </div>
+          </section>
 
-            <div class="form-field">
-              <label for="bookYear">Publication year</label>
-              <input
-                type="number"
-                id="bookYear"
-                placeholder="e.g. 2020"
-                min="1"
-                required
-              />
-            </div>
-
-            <div class="form-field">
-              <label for="bookCover">Cover image URL <span>(optional)</span></label>
-              <input
-                type="url"
-                id="bookCover"
-                placeholder="https://example.com/book-cover.jpg"
-              />
-            </div>
-
-            <div class="form-field">
-              <label for="bookStatus">Reading / availability status</label>
-              <select id="bookStatus">
-                <option value="Available">Available</option>
-                <option value="Borrowed">Borrowed</option>
-              </select>
-            </div>
-
-            <button id="addBookButton" class="primary-button" type="button" onclick="addBook()">
-              Add book
-            </button>
-          </details>
+          <section class="welcome-card">
+            <p class="section-kicker">A QUIETER KIND OF COLLECTION</p>
+            <h2>Every good story deserves a place on the shelf.</h2>
+            <p>
+              Browse your library, keep track of borrowed books, and make space
+              for the next book you want to remember.
+            </p>
+            <label class="welcome-button" for="view-shelves">Explore your shelves</label>
+          </section>
         </section>
 
-        <section class="panel collection-panel" aria-labelledby="collectionHeading">
-          <div class="collection-heading">
-            <div>
-              <p class="section-kicker">YOUR SHELVES</p>
-              <h2 id="collectionHeading">Book collection</h2>
-            </div>
-            <span class="collection-note">Search and filter your library</span>
+        <section class="page-view shelves-view">
+          <div class="library-layout">
+            <section class="panel collection-panel" aria-labelledby="collectionHeading">
+              <div class="collection-heading">
+                <div>
+                  <p class="section-kicker">YOUR SHELVES</p>
+                  <h2 id="collectionHeading">Book collection</h2>
+                </div>
+                <span class="collection-note">Search and filter your library</span>
+              </div>
+
+              <div class="filter-bar">
+                <input
+                  type="search"
+                  id="searchInput"
+                  aria-label="Search books by title or author"
+                  placeholder="Search title or author..."
+                  oninput="displayBooks()"
+                />
+
+                <select id="genreFilter" aria-label="Filter by genre" onchange="displayBooks()">
+                  <option value="All">All genres</option>
+                  <option value="Fiction">Fiction</option>
+                  <option value="Personal Development">Personal Development</option>
+                  <option value="Technology">Technology</option>
+                  <option value="Business">Business</option>
+                  <option value="Science">Science</option>
+                  <option value="History">History</option>
+                  <option value="Biography">Biography</option>
+                  <option value="Mystery">Mystery</option>
+                  <option value="Fantasy">Fantasy</option>
+                </select>
+
+                <select id="statusFilter" aria-label="Filter by status" onchange="displayBooks()">
+                  <option value="All">All statuses</option>
+                  <option value="Available">Available</option>
+                  <option value="Borrowed">Borrowed</option>
+                </select>
+
+                <select id="sortSelect" aria-label="Sort books" onchange="displayBooks()">
+                  <option value="recent">Recently added</option>
+                  <option value="az">Title: A–Z</option>
+                  <option value="year">Publication year</option>
+                </select>
+              </div>
+
+              <div id="displayBooks" class="book-grid"></div>
+            </section>
           </div>
-
-          <div class="filter-bar">
-            <input
-              type="search"
-              id="searchInput"
-              aria-label="Search books by title or author"
-              placeholder="Search title or author..."
-              oninput="displayBooks()"
-            />
-
-            <select id="genreFilter" aria-label="Filter by genre" onchange="displayBooks()">
-              <option value="All">All genres</option>
-              <option value="Fiction">Fiction</option>
-              <option value="Personal Development">Personal Development</option>
-              <option value="Technology">Technology</option>
-              <option value="Business">Business</option>
-              <option value="Science">Science</option>
-              <option value="History">History</option>
-              <option value="Biography">Biography</option>
-              <option value="Mystery">Mystery</option>
-              <option value="Fantasy">Fantasy</option>
-            </select>
-
-            <select id="statusFilter" aria-label="Filter by status" onchange="displayBooks()">
-              <option value="All">All statuses</option>
-              <option value="Available">Available</option>
-              <option value="Borrowed">Borrowed</option>
-            </select>
-
-            <select id="sortSelect" aria-label="Sort books" onchange="displayBooks()">
-              <option value="recent">Recently added</option>
-              <option value="az">Title: A–Z</option>
-              <option value="year">Publication year</option>
-            </select>
-          </div>
-
-          <div id="displayBooks" class="book-grid"></div>
         </section>
-      </div>
-    </main>
+
+        <section class="page-view add-view">
+          <div class="library-layout">
+            <section class="panel book-form-panel" aria-labelledby="formHeading">
+              <details open>
+                <summary>
+                  <p class="section-kicker">LIBRARY CATALOG</p>
+                  <h2 id="formHeading">Add a book</h2>
+                </summary>
+                <p class="panel-description">
+                  Add the details below to grow your collection.
+                </p>
+
+                <p id="errorMessage" class="error-message" role="alert"></p>
+
+                <div class="form-field">
+                  <label for="bookTitle">Book title</label>
+                  <input type="text" id="bookTitle" placeholder="e.g. Things Fall Apart" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="bookAuthor">Author</label>
+                  <input type="text" id="bookAuthor" placeholder="e.g. Chinua Achebe" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="bookGenre">Genre / category</label>
+                  <select id="bookGenre">
+                    <option value="Fiction">Fiction</option>
+                    <option value="Personal Development">Personal Development</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Business">Business</option>
+                    <option value="Science">Science</option>
+                    <option value="History">History</option>
+                    <option value="Biography">Biography</option>
+                    <option value="Mystery">Mystery</option>
+                    <option value="Fantasy">Fantasy</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="bookYear">Publication year</label>
+                  <input
+                    type="number"
+                    id="bookYear"
+                    placeholder="e.g. 2020"
+                    min="1"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="bookCover">Cover image URL <span>(optional)</span></label>
+                  <input
+                    type="url"
+                    id="bookCover"
+                    placeholder="https://example.com/book-cover.jpg"
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="bookStatus">Reading / availability status</label>
+                  <select id="bookStatus">
+                    <option value="Available">Available</option>
+                    <option value="Borrowed">Borrowed</option>
+                  </select>
+                </div>
+
+                <button id="addBookButton" class="primary-button" type="button" onclick="addBook()">
+                  Add book
+                </button>
+              </details>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
 
     <script src="script.js"></script>
   </body>
