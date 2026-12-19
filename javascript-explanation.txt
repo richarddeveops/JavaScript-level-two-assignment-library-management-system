@@ -1,0 +1,993 @@
+JAVASCRIPT EXPLANATION FOR THE LIBRARY MANAGEMENT PROJECT
+==========================================================
+
+This guide explains every JavaScript section in the project.
+It covers:
+
+1. JavaScript inside index.html
+2. JavaScript inside add-book.html
+3. JavaScript inside script.js
+4. JavaScript event attributes in the HTML files
+5. How the complete project works from start to finish
+
+The project uses plain JavaScript. It does not use a JavaScript framework.
+
+
+FILE 1: index.html
+==================
+
+The Reading Room page contains two inline JavaScript blocks.
+An inline script is JavaScript written directly inside an HTML file.
+
+
+INLINE SCRIPT A: Random background selection
+--------------------------------------------
+
+Code:
+
+(() => {
+  const backgrounds = [
+    "asset/img/library-1.jpg",
+    "asset/img/library-2.jpg",
+    "asset/img/library-3.jpg",
+    "asset/img/library-4.jpg",
+    "asset/img/library-5.jpg"
+  ];
+  const lastBackground = sessionStorage.getItem("lastLibraryBg");
+  const choices = backgrounds.filter(
+    (background) => background !== lastBackground
+  );
+  const selectedBackground =
+    choices[Math.floor(Math.random() * choices.length)];
+
+  document.documentElement.style.setProperty(
+    "--bg-image",
+    `url("${selectedBackground}")`
+  );
+  sessionStorage.setItem("lastLibraryBg", selectedBackground);
+})();
+
+
+Explanation:
+
+(() => { ... })();
+
+This is an immediately invoked function expression, usually called an IIFE.
+The function starts immediately when the browser reads the script.
+The parentheses around the function make it a function expression.
+The final parentheses call it immediately.
+
+The IIFE is used to keep these variables local to the script instead of
+adding them to the global scope.
+
+
+const backgrounds = [...]
+
+This creates a constant array containing the paths of five local background
+images. The values are strings.
+
+
+const lastBackground =
+  sessionStorage.getItem("lastLibraryBg");
+
+sessionStorage is browser storage that lasts for the current browser tab
+session. It is similar to localStorage, but sessionStorage is cleared when
+the tab session ends.
+
+getItem("lastLibraryBg") reads the saved background path.
+It returns:
+
+- a string when a previous background was saved
+- null when no value has been saved yet
+
+
+const choices = backgrounds.filter(
+  (background) => background !== lastBackground
+);
+
+filter() creates a new array containing only the items that pass a test.
+The arrow function compares each background path with lastBackground.
+If the path is different, it stays in the choices array.
+
+This prevents the same background from being selected twice in a row.
+
+
+const selectedBackground =
+  choices[Math.floor(Math.random() * choices.length)];
+
+Math.random() returns a random decimal from 0 up to, but not including, 1.
+
+Math.random() * choices.length gives a random number inside the array range.
+Math.floor() rounds that number down to a whole number.
+The whole number is used as an array index.
+
+For example, if choices.length is 4 and the random result is 2.8,
+Math.floor(2.8) produces 2, so choices[2] is selected.
+
+
+document.documentElement.style.setProperty(
+  "--bg-image",
+  `url("${selectedBackground}")`
+);
+
+document.documentElement is the <html> element.
+style.setProperty() changes a CSS custom property.
+
+The custom property is named --bg-image.
+The value is a CSS url() containing the selected image path.
+The CSS file can then use this property as its background image.
+
+The template literal uses backticks and ${selectedBackground}.
+This inserts the selected image path into the string.
+
+
+sessionStorage.setItem("lastLibraryBg", selectedBackground);
+
+This saves the selected background path in sessionStorage.
+On the next script run, it is read as lastBackground.
+
+
+INLINE SCRIPT B: Tailwind configuration
+---------------------------------------
+
+Code:
+
+tailwind = {
+  config: {
+    corePlugins: { preflight: false },
+    prefix: "tw-"
+  }
+};
+
+
+Explanation:
+
+This script configures Tailwind CSS before the Tailwind CDN script loads.
+The project uses Tailwind as a utility framework, but the main layout and
+appearance are defined in style.css.
+
+tailwind is a global variable.
+The object assigned to it contains a config property.
+
+corePlugins: { preflight: false }
+
+This disables Tailwind's preflight reset.
+Preflight normally adds a broad CSS reset.
+Disabling it helps prevent Tailwind from overriding the project's custom CSS.
+
+prefix: "tw-"
+
+This makes Tailwind utility classes use a tw- prefix.
+For example, a Tailwind class would use tw-flex instead of flex.
+
+
+JAVASCRIPT EVENT ATTRIBUTES IN index.html
+-----------------------------------------
+
+index.html contains JavaScript event attributes that call functions from
+script.js.
+
+
+oninput="displayBooks()"
+
+This is attached to the search input.
+When the user types or deletes text, the input event fires.
+The browser calls displayBooks() from script.js.
+This causes the book list to update immediately.
+
+
+onchange="displayBooks()"
+
+This is attached to the genre filter, status filter, and sort select.
+When the user selects a different option, the change event fires.
+The browser calls displayBooks() again.
+
+
+SCRIPT CONNECTION IN index.html
+-------------------------------
+
+At the bottom of index.html:
+
+<script src="script.js"></script>
+
+This loads the external script.js file.
+It is placed near the end of the body so the HTML elements exist before
+JavaScript tries to find them with document.getElementById().
+
+
+FILE 2: add-book.html
+=====================
+
+The Catalog Desk page contains the same two inline JavaScript blocks as
+index.html:
+
+1. Random background selection
+2. Tailwind configuration
+
+The background script works in the same way as in index.html.
+It selects a background, avoids repeating the previous one, applies the
+--bg-image CSS property, and saves the choice in sessionStorage.
+
+The Tailwind configuration script works in the same way as in index.html.
+It disables Tailwind preflight and sets the tw- class prefix.
+
+
+JAVASCRIPT EVENT ATTRIBUTES IN add-book.html
+--------------------------------------------
+
+The Add Book button contains:
+
+onclick="addBook()"
+
+When the button is clicked, the browser calls addBook() from script.js.
+The addBook() function reads the form values, validates them, and either
+adds a new book or updates an existing book.
+
+
+SCRIPT CONNECTION IN add-book.html
+----------------------------------
+
+At the bottom of add-book.html:
+
+<script src="script.js"></script>
+
+This loads the same external script.js file used by index.html.
+The script checks which page elements exist and runs only the appropriate
+parts.
+
+
+FILE 3: script.js
+=================
+
+script.js contains all the main application logic.
+It is shared by index.html and add-book.html.
+
+
+SECTION 1: Element references
+-----------------------------
+
+The first part of script.js uses document.getElementById() to find HTML
+elements by their id attributes.
+
+Example:
+
+const bookTitleInput = document.getElementById("bookTitle");
+
+document represents the whole HTML document.
+getElementById("bookTitle") finds the element whose id is bookTitle.
+The element is stored in a constant called bookTitleInput.
+
+The script creates references for:
+
+- bookTitleInput
+- bookAuthorInput
+- bookGenreInput
+- bookYearInput
+- bookCoverInput
+- bookStatusInput
+- addBookButton
+- searchInput
+- genreFilter
+- statusFilter
+- sortSelect
+
+These references allow JavaScript to read values from inputs and change
+the page.
+
+On index.html, the form elements do not exist.
+Therefore, references such as bookTitleInput become null.
+The script handles this with checks before using those elements.
+
+
+SECTION 2: Editing state
+------------------------
+
+let editingBookId = "";
+
+editingBookId stores the id of the book currently being edited.
+
+- An empty string means the user is adding a new book.
+- A book id means the user is editing that book.
+
+let is used because this value changes.
+
+
+SECTION 3: Initial book data
+----------------------------
+
+let books = [
+  { id: "1", title: "Things Fall Apart", ... },
+  ...
+];
+
+books is an array.
+Each item in the array is an object representing one book.
+
+An object stores related values using key-value pairs:
+
+- id: unique identifier
+- title: book title
+- author: author name
+- genre: book category
+- year: publication year
+- cover: cover image URL
+- status: Available or Borrowed
+
+The default array contains eight sample books.
+
+
+SECTION 4: Loading and saving books
+-----------------------------------
+
+const savedBooks = localStorage.getItem("books");
+
+localStorage is browser storage that remains after the browser is closed.
+getItem("books") tries to read saved book data from the browser.
+
+If savedBooks is not null:
+
+books = JSON.parse(savedBooks);
+
+JSON.parse() converts the saved JSON text back into a JavaScript array.
+
+If savedBooks is null:
+
+localStorage.setItem("books", JSON.stringify(books));
+
+JSON.stringify() converts the JavaScript array into JSON text.
+localStorage can store strings, so this conversion is required.
+
+The result is:
+
+- Existing saved books are loaded.
+- If no saved data exists, the eight sample books are saved.
+
+
+SECTION 5: makeUniqueId()
+-------------------------
+
+const makeUniqueId = () => {
+  let newId = Date.now();
+  let idIsUnique = false;
+
+  for (let attempt = 0; attempt <= books.length; attempt++) {
+    idIsUnique = true;
+
+    for (let i = 0; i < books.length; i++) {
+      if (String(books[i].id) === String(newId)) {
+        newId++;
+        idIsUnique = false;
+        break;
+      }
+    }
+
+    if (idIsUnique) {
+      return newId.toString();
+    }
+  }
+
+  return newId.toString();
+};
+
+
+Explanation:
+
+This function creates a unique string id for a new book.
+
+Date.now() returns the current time in milliseconds since January 1, 1970.
+This gives a likely unique starting value.
+
+The outer loop allows several attempts to find an unused id.
+The inner loop compares the proposed id with every existing book id.
+
+String() converts ids to strings before comparison.
+This avoids problems when one id is a number and another is a string.
+
+If a match is found:
+
+- newId is increased by one
+- idIsUnique becomes false
+- the inner loop stops with break
+
+If no match is found:
+
+- idIsUnique remains true
+- the function returns the id as a string
+
+The final return is a safety return if the loop ends without returning.
+
+
+SECTION 6: updateStatistics()
+-----------------------------
+
+const updateStatistics = () => {
+  let availableCount = 0;
+  let borrowedCount = 0;
+
+  books.forEach((book) => {
+    if (book.status === "Available") {
+      availableCount++;
+    } else {
+      borrowedCount++;
+    }
+  });
+
+  document.getElementById("totalBooks").textContent = books.length;
+  document.getElementById("availableBooks").textContent =
+    availableCount;
+  document.getElementById("borrowedBooks").textContent =
+    borrowedCount;
+};
+
+
+Explanation:
+
+This function calculates and displays library statistics.
+
+It starts two counters at zero.
+forEach() visits every book in the books array.
+
+If a book status is "Available", availableCount increases.
+Otherwise, borrowedCount increases.
+
+The function then finds three HTML elements:
+
+- totalBooks
+- availableBooks
+- borrowedBooks
+
+textContent changes the text inside each element.
+
+The total is books.length.
+The available and borrowed totals are the counters.
+
+
+SECTION 7: displayBooks()
+--------------------------
+
+const displayBooks = () => {
+  const displayDiv = document.getElementById("displayBooks");
+  if (!displayDiv) {
+    return;
+  }
+
+  displayDiv.innerHTML = "";
+
+  const searchText = searchInput.value.toLowerCase().trim();
+  const selectedGenre = genreFilter.value;
+  const selectedStatus = statusFilter.value;
+  const sortBy = sortSelect.value;
+
+  const filteredBooks = books.filter((book) => {
+    const matchesSearch =
+      book.title.toLowerCase().includes(searchText) ||
+      book.author.toLowerCase().includes(searchText);
+
+    const matchesGenre =
+      selectedGenre === "All" || book.genre === selectedGenre;
+
+    const matchesStatus =
+      selectedStatus === "All" || book.status === selectedStatus;
+
+    return matchesSearch && matchesGenre && matchesStatus;
+  });
+
+  ...
+};
+
+
+Explanation:
+
+displayBooks() controls the list shown on index.html.
+
+First, it finds displayBooks.
+If the element does not exist, it returns.
+This check allows script.js to run safely on add-book.html.
+
+displayDiv.innerHTML = "" clears any previously rendered cards.
+
+The script reads the current:
+
+- search text
+- selected genre
+- selected status
+- selected sort option
+
+toLowerCase() converts the search text to lowercase.
+trim() removes spaces at the beginning and end.
+
+filter() creates a new array containing books that match all three rules:
+
+1. The title or author contains the search text.
+2. The genre matches, or "All" is selected.
+3. The status matches, or "All" is selected.
+
+includes() checks whether a string contains another string.
+The && operator means all conditions must be true.
+The || operator means either condition can be true.
+
+
+SORTING
+-------
+
+if (sortBy === "az") {
+  filteredBooks.sort((a, b) => a.title.localeCompare(b.title));
+} else if (sortBy === "year") {
+  filteredBooks.sort((a, b) => Number(b.year) - Number(a.year));
+} else {
+  filteredBooks.sort((a, b) => Number(b.id) - Number(a.id));
+}
+
+
+If "az" is selected:
+
+sort() arranges the books by title.
+localeCompare() compares two strings in a language-aware way.
+
+If "year" is selected:
+
+Number() converts the year strings into numbers.
+The comparator subtracts one year from another.
+A larger year appears first, so the newest books appear first.
+
+Otherwise:
+
+The books are sorted by id in descending order.
+The newest id is normally the largest id, so recent books appear first.
+
+
+EMPTY STATES
+------------
+
+if (books.length === 0) {
+  displayDiv.innerHTML = `
+    <div class="empty-state">
+      <strong>Your library is empty</strong>
+      <span>Add a book to see it here.</span>
+    </div>
+  `;
+} else if (filteredBooks.length === 0) {
+  ...
+} else {
+  ...
+}
+
+
+The first condition checks whether the complete library is empty.
+The second condition checks whether filters removed every book.
+The else block creates cards for matching books.
+
+Template literals are used to create HTML strings.
+The backticks allow multiple lines and interpolation with ${}.
+
+
+CREATING EACH BOOK CARD
+-----------------------
+
+filteredBooks.forEach((book) => {
+  ...
+});
+
+forEach() visits each matching book.
+
+The script chooses a status class and button text:
+
+- Available: status-available and "Mark borrowed"
+- Borrowed: status-borrowed and "Mark available"
+
+If the book has a cover URL, the script creates an <img> element.
+The image has an onerror attribute:
+
+onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+
+If the cover URL fails to load:
+
+- this refers to the failed image
+- style.display = "none" hides it
+- nextElementSibling finds the next element, which is the fallback cover
+- the fallback cover is shown with display = "flex"
+
+The script then creates an <article> element:
+
+const bookCard = document.createElement("article");
+
+It assigns a CSS class:
+
+bookCard.className = "book-card";
+
+It inserts card HTML:
+
+bookCard.innerHTML = `...`;
+
+The HTML includes the title, author, year, genre, status, cover, and action
+buttons.
+
+The buttons call functions using the book id:
+
+- changeStatus(book.id)
+- editBook(book.id)
+- deleteBook(book.id)
+
+Finally:
+
+displayDiv.appendChild(bookCard);
+
+appendChild() adds the new card to the displayBooks container.
+
+After all cards are created, updateStatistics() refreshes the counters.
+
+
+SECTION 8: resetForm()
+----------------------
+
+const resetForm = () => {
+  bookTitleInput.value = "";
+  bookAuthorInput.value = "";
+  bookYearInput.value = "";
+  bookCoverInput.value = "";
+  bookGenreInput.value = "Fiction";
+  bookStatusInput.value = "Available";
+  editingBookId = "";
+  addBookButton.textContent = "Add Book";
+};
+
+
+This function returns the form to its starting state.
+
+It clears text inputs and cover URL.
+It resets genre to Fiction.
+It resets status to Available.
+It clears editingBookId.
+It changes the button text back to "Add Book".
+
+
+SECTION 9: addBook()
+--------------------
+
+const addBook = () => {
+  const title = bookTitleInput.value.trim();
+  const author = bookAuthorInput.value.trim();
+  const genre = bookGenreInput.value.trim();
+  const year = bookYearInput.value.trim();
+  const cover = bookCoverInput.value.trim();
+  const status = bookStatusInput.value.trim();
+
+  ...
+};
+
+
+This function reads every form field.
+trim() removes accidental spaces at the beginning and end.
+
+
+VALIDATION
+----------
+
+if (
+  !title ||
+  !author ||
+  !genre ||
+  !year ||
+  Number(year) < 1 ||
+  Number(year) % 1 !== 0 ||
+  !status
+) {
+  ...
+} else {
+  ...
+}
+
+
+The ! operator means "not".
+For example, !title is true when title is empty.
+
+The || operator means "or".
+The condition is true if any required field is empty or invalid.
+
+Number(year) converts the year to a number.
+
+Number(year) < 1 checks that the year is at least 1.
+Number(year) % 1 !== 0 checks that the year is a whole number.
+The % operator gives the remainder after division.
+If the remainder is not zero, the year contains a decimal part.
+
+When validation fails:
+
+- The error message element is found.
+- display is set to "block" to make it visible.
+- innerHTML inserts the error text.
+- setTimeout() waits 3000 milliseconds, or 3 seconds.
+- After 3 seconds, the message is cleared and hidden.
+
+
+ADDING OR EDITING
+-----------------
+
+If validation passes and editingBookId contains an id:
+
+const targetBook = books.find(
+  (book) => String(book.id) === String(editingBookId)
+);
+
+find() searches the array and returns the first matching book.
+String() makes both ids comparable as strings.
+
+The target book's properties are updated with the form values.
+
+If editingBookId is empty:
+
+const newBook = {
+  id: makeUniqueId(),
+  title,
+  author,
+  genre,
+  year,
+  cover,
+  status
+};
+books.push(newBook);
+
+An object is created for the new book.
+makeUniqueId() creates its id.
+push() adds the object to the books array.
+
+After adding or editing:
+
+localStorage.setItem("books", JSON.stringify(books));
+
+The updated array is converted to JSON text and saved.
+
+resetForm() clears the form.
+
+If displayBooks exists:
+
+displayBooks();
+
+The current page is index.html, so the list is refreshed.
+
+Otherwise:
+
+window.location.href = "index.html";
+
+The browser navigates to index.html.
+
+
+SECTION 10: editBook(id)
+------------------------
+
+const editBook = (id) => {
+  const targetBook = books.find(
+    (book) => String(book.id) === String(id)
+  );
+
+  if (targetBook) {
+    if (!bookTitleInput) {
+      window.location.href =
+        `add-book.html?edit=${encodeURIComponent(targetBook.id)}`;
+      return;
+    }
+
+    bookTitleInput.value = targetBook.title;
+    bookAuthorInput.value = targetBook.author;
+    bookGenreInput.value = targetBook.genre;
+    bookYearInput.value = targetBook.year;
+    bookCoverInput.value = targetBook.cover;
+    bookStatusInput.value = targetBook.status;
+    editingBookId = targetBook.id;
+    addBookButton.textContent = "Save Changes";
+    bookTitleInput.focus();
+  }
+};
+
+
+This function finds a book by id.
+
+If the script is running on index.html, bookTitleInput is null.
+The function redirects to add-book.html and adds the book id to the URL:
+
+add-book.html?edit=123
+
+encodeURIComponent() safely converts the id so it can be used in a URL.
+
+On add-book.html, the form fields exist.
+The function copies the book values into them.
+editingBookId receives the book id.
+The button text becomes "Save Changes".
+focus() places the cursor in the title input.
+
+
+SECTION 11: changeStatus(id)
+----------------------------
+
+const changeStatus = (id) => {
+  const targetBook = books.find(
+    (book) => String(book.id) === String(id)
+  );
+
+  if (targetBook) {
+    if (targetBook.status === "Available") {
+      targetBook.status = "Borrowed";
+    } else {
+      targetBook.status = "Available";
+    }
+
+    localStorage.setItem("books", JSON.stringify(books));
+    displayBooks();
+  }
+};
+
+
+This function switches a book between Available and Borrowed.
+
+It finds the matching book.
+If it is Available, the status becomes Borrowed.
+Otherwise, it becomes Available.
+
+The updated array is saved to localStorage.
+displayBooks() redraws the cards and statistics.
+
+
+SECTION 12: deleteBook(id)
+--------------------------
+
+const deleteBook = (id) => {
+  if (confirm("Are you sure you want to delete this book?")) {
+    books = books.filter(
+      (book) => String(book.id) !== String(id)
+    );
+    localStorage.setItem("books", JSON.stringify(books));
+    displayBooks();
+  }
+};
+
+
+confirm() shows a browser confirmation dialog.
+If the user chooses OK:
+
+- filter() creates a new array containing every book except the selected id
+- the new array replaces the old books array
+- the updated array is saved
+- displayBooks() redraws the page
+
+If the user cancels, the function does nothing.
+
+
+SECTION 13: Loading an edit request
+-----------------------------------
+
+if (bookTitleInput) {
+  const editId =
+    new URLSearchParams(window.location.search).get("edit");
+  if (editId) {
+    editBook(editId);
+  }
+}
+
+
+This code runs when script.js loads.
+
+It first checks whether bookTitleInput exists.
+If it does, the script is on add-book.html.
+
+window.location.search contains the URL query string.
+For example:
+
+?edit=123
+
+URLSearchParams makes the query string easy to read.
+get("edit") gets the value after edit=.
+
+If editId exists, editBook(editId) loads that book into the form.
+
+
+SECTION 14: Initial page display
+--------------------------------
+
+displayBooks();
+
+This is the final line in script.js.
+It runs when the script loads.
+
+On index.html, it draws the books and updates statistics.
+On add-book.html, displayBooks() safely returns because displayBooks
+does not exist on that page.
+
+
+HOW THE COMPLETE PROJECT WORKS
+==============================
+
+1. The browser loads index.html or add-book.html.
+2. The inline scripts select a background and configure Tailwind.
+3. The browser loads script.js.
+4. script.js finds the elements that exist on the current page.
+5. The saved books are loaded from localStorage.
+6. If no saved books exist, sample books are saved.
+7. On index.html, displayBooks() creates the book cards and statistics.
+8. Search, filters, and sorting call displayBooks() through HTML events.
+9. Status changes and deletions update the books array and localStorage.
+10. The Edit button sends the selected id to add-book.html.
+11. add-book.html loads the selected book into the form.
+12. Add or Save updates the array, saves it, and returns to index.html.
+
+
+IMPORTANT JAVASCRIPT CONCEPTS USED
+==================================
+
+Variables:
+
+- const is used for values that should not be reassigned.
+- let is used for values that change.
+
+Functions:
+
+- Arrow functions are written with () =>.
+- Regular function calls run code when an event occurs.
+
+Arrays and objects:
+
+- An array stores a list of books.
+- An object stores the properties of one book.
+
+DOM:
+
+- document.getElementById() finds an HTML element.
+- value reads input values.
+- textContent changes text.
+- innerHTML inserts HTML.
+- appendChild() adds a created element to the page.
+
+Events:
+
+- oninput responds when the user types.
+- onchange responds when a selection changes.
+- onclick responds when a button is clicked.
+- onerror responds when an image fails to load.
+
+Browser storage:
+
+- localStorage stores books between browser sessions.
+- sessionStorage stores the last background during the tab session.
+
+JSON:
+
+- JSON.stringify() converts JavaScript data to text.
+- JSON.parse() converts saved JSON text back to JavaScript data.
+
+Array methods:
+
+- filter() creates a new array of matching items.
+- forEach() runs a function for every item.
+- find() returns the first matching item.
+- sort() arranges items in an order.
+- push() adds an item to an array.
+
+Other useful features:
+
+- template literals create strings with embedded values
+- URLSearchParams reads query parameters from a URL
+- setTimeout() delays code
+- confirm() asks the user to confirm an action
+- encodeURIComponent() safely puts text into a URL
+
+
+PRESENTATION SUMMARY
+====================
+
+You can explain the project in this order:
+
+1. "This is a client-side library management system."
+2. "The project uses HTML for structure, CSS for appearance, and JavaScript
+   for behavior."
+3. "The main JavaScript is stored in script.js and shared by both pages."
+4. "The books array stores the library records."
+5. "localStorage saves those records in the browser."
+6. "displayBooks() filters, sorts, and draws the book cards."
+7. "addBook() validates and adds or updates books."
+8. "editBook() sends an id through the URL to the edit form."
+9. "changeStatus() toggles availability."
+10. "deleteBook() removes a book after confirmation."
+11. "The inline scripts select the random background and configure Tailwind."
+
+The main idea is that JavaScript connects the HTML controls to the data,
+updates the books array, saves the data in the browser, and redraws the
+page whenever the library changes.
